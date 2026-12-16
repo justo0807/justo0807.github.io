@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>科研软件、开源项目与专利 · 石涛 | 北京师范大学</title>
+  <meta name="description" content="科研软件、开源项目与专利 · 石涛，北京师范大学国家安全与应急管理学院：SWAT-KM Workbench、SWAT-CUP Studio、SWAT-KM Analyzer、开源科研工具与授权发明专利。">
+  <link rel="alternate" hreflang="en" href="./software.html">
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48 64x64 256x256" type="image/x-icon">
+  <link rel="icon" href="./assets/avatar-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="./assets/avatar-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/avatar-180.png" sizes="180x180">
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./script.js"></script>
+</head>
+<body id="top" class="software">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="masthead">
+    <div class="wrap navline">
+      <nav aria-label="主页栏目">
+        <a href="./cn.html">概况</a>
+        <a href="./haihe-cn.html">硕士研究</a>
+        <a href="./papers-cn.html">论文与项目</a>
+        <a href="./software-cn.html" aria-current="page">软件与专利</a>
+        <a href="./notes-cn.html">科研札记</a>
+        <a href="./doctoral-cn.html">博士设想</a>
+      </nav>
+      <div class="tools">
+        <a class="language" aria-label="English" href="./software.html" lang="en" hreflang="en">EN</a>
+        <button class="theme-switch" type="button" hidden></button>
+      </div>
+    </div>
+  </header>
+  <div class="wrap columns">
+    <aside class="profile" aria-label="石涛的学术信息">
+      <a class="name" href="./cn.html">石涛 <span lang="en">Tao Shi</span></a>
+      <div class="affiliation">
+        <strong>北京师范大学</strong>
+        <p>国家安全与应急管理学院</p>
+        <p>硕士研究生 · 国家安全技术方向</p>
+        <p>预计 2027 年 6 月毕业</p>
+        <p>导师 · <a href="https://nsem.bnu.edu.cn/js/2bf40260c46b472b887e347b502f94ae.htm">孟耀斌教授</a></p>
+      </div>
+      <div class="contacts">
+        <a href="mailto:tao_s@mail.bnu.edu.cn">tao_s@mail.bnu.edu.cn</a>
+        <div class="profiles">
+          <a href="https://orcid.org/0009-0003-7981-3054">ORCID</a>
+          <a href="https://www.scopus.com/authid/detail.uri?authorId=59693701400">Scopus</a>
+          <a href="https://github.com/justo0807" class="github"><img src="./assets/avatar-32.png" alt="" width="18" height="18">GitHub</a>
+        </div>
+      </div>
+    </aside>
+    <main id="main">
+      <h1>科研软件与专利</h1>
+      <p class="lede">围绕水文年鉴数字化、多站点不确定性率定与多介质流域模拟等高频科研环节，开发桌面工具、开源项目并形成授权发明专利。</p>
+
+      <section id="software">
+        <h2>科研软件</h2>
+        <article class="entry" id="workbench">
+          <h3>SWAT-KM Workbench 模拟工作台</h3>
+          <p class="byline">桌面软件 · 版本 1.5</p>
+          <p>围绕课题组 SWAT-KM 模型开发的桌面集成工作台。每个工程基于独立输入副本运行，支持模拟时段校验、控制文件编辑与湖泊分区参数配置；任务入队时自动存档当次控制文件，便于在共同时间窗口内对比不同方案的输入差异与输出响应。</p>
+          <p>内置分析模块直接解析日、月、年输出表，按物质、位置与介质追踪河段、水库、湖区水体与底泥以及土壤和大气中的浓度变化，并明确标注原始输出单位与绘图换算关系。</p>
+      <figure class="clip">
+        <a href="./assets/workbench.webp" class="enlarge" aria-label="放大图件 · SWAT-KM 模拟工作台，按日和月查看两种示踪物的浓度变化"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/workbench.png"><img src="./assets/workbench.webp" width="1340" height="750" alt="SWAT-KM 模拟工作台，按日和月查看两种示踪物的浓度变化" loading="lazy"></picture></a>
+        <figcaption>界面演示：多分区湖泊示踪模拟的日/月尺度切换与多物质对比（基于 12 分区合成算例，点击放大）。</figcaption>
+      </figure>
+        </article>
+
+        <article class="entry" id="studio">
+          <h3>SWAT-CUP Studio</h3>
+          <p class="byline">软件著作权登记号 2026SR1185763 · 登记版本 V1.0</p>
+          <p>面向 SWAT-CUP 工程的多站点率定与不确定性分析软件。可同步展示多站点水文过程线、95PPU 预测区间与评价指标，支持全局参数敏感性筛查及下一轮 SUFI-2 参数范围调整。</p>
+      <figure class="clip">
+        <a href="./assets/studio.webp" class="enlarge" aria-label="放大图件 · SWAT-CUP Studio 实拍，对照两个站点的过程线、散点图和多目标候选结果"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/studio.png"><img src="./assets/studio.webp" width="1700" height="816" alt="SWAT-CUP Studio 实拍，对照两个站点的过程线、散点图和多目标候选结果" loading="lazy"></picture></a>
+        <figcaption>界面演示：多站点水文过程线、95PPU 不确定性区间与多目标参数筛选（基于 SWAT-CUP 标准 SUFI-2 示例，点击放大）。</figcaption>
+      </figure>
+        </article>
+
+        <article class="entry" id="analyzer">
+          <h3>SWAT-KM Analyzer 4.4</h3>
+          <p class="byline">软件著作权申请受理中 · 2026 年</p>
+          <p>面向流域模拟验证的观测–模拟对齐分析软件，按日期、站点、环境介质与化学物质自动匹配实测与模拟结果。具备精确采样日期的记录直接叠加至逐日轨迹，仅有月份记录的样品则与对应月统计量配对检验。</p>
+      <figure class="clip">
+        <a href="./assets/analyzer.webp" class="enlarge" aria-label="放大图件 · SWAT-KM Analyzer 实拍，切换两个站点的时间序列后查看散点图与相关性热图"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/analyzer.png"><img src="./assets/analyzer.webp" width="1494" height="852" alt="SWAT-KM Analyzer 实拍，切换两个站点的时间序列后查看散点图与相关性热图" loading="lazy"></picture></a>
+        <figcaption>界面演示：多站点模拟–观测时序匹配、汇总散点与相关性诊断（基于 5 站点 730 天合成测试集，点击放大）。</figcaption>
+      </figure>
+        </article>
+
+        <article class="entry" id="warning">
+          <h3>滇池流域典型新污染物空间分布与预警软件</h3>
+          <p class="byline">V1.0 · 软件著作权登记号 2025SR2407520</p>
+          <p>参与流域模拟后端、空间分析与风险预警模块开发。系统将化学物质配置、历史情景复盘与监测方案优化及流域尺度暴露预警相衔接。</p>
+      <figure class="clip">
+        <a href="./assets/warning.webp" class="enlarge" aria-label="放大图件 · 滇池预警软件的主页、化学物质设置、历史复盘与预警分析界面"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/warning.png"><img src="./assets/warning.webp" width="1660" height="936" alt="滇池预警软件的主页、化学物质设置、历史复盘与预警分析界面" loading="lazy"></picture></a>
+        <figcaption>系统界面概览：化学物质配置、历史情景复盘与流域预警工作区（脱敏展示界面，不含实测浓度与风险图层，点击放大）。</figcaption>
+      </figure>
+          <p>同期参与编写《滇池流域双酚 A 空间分布预测与风险预警案例》，云南省生态环境厅于 2026 年 1 月 14 日将该案例作为试点工作总结附件报送生态环境部办公厅。</p>
+        </article>
+      </section>
+
+      <section id="open-source">
+        <h2>开源项目</h2>
+        <article class="entry">
+          <h3><a href="https://github.com/justo0807/swatcup-auto-calibrator">SWAT-CUP Auto Calibrator</a></h3>
+          <p>面向自动化与智能体调用的 Python 率定工具集，可在隔离工程副本中并行执行 SUFI-2 试算、评估多站点指标权衡并自动收缩下一轮参数搜索区间。</p>
+        </article>
+        <article class="entry">
+          <h3><a href="https://github.com/justo0807/hydro-yearbook-digitizer">Hydro Yearbook Digitizer</a></h3>
+          <p>面向水文年鉴扫描件的溯源数字化工作流，支持跨页表格拼接与月/年汇总校验，为每个数值保留原始页码与单元格坐标，并严格区分真实零值、空白与停测。</p>
+        </article>
+      </section>
+
+      <section id="patents">
+        <h2>授权发明专利</h2>
+        <article class="entry">
+          <h3>流域化学物质模拟浓度与监测浓度的数据同化方法</h3>
+          <p>共同发明人，署名第三。在采样日期利用观测浓度通过增量变分同化更新流域模型状态，随后继续推进物理过程模拟。</p>
+          <p class="sub"><a href="https://patents.google.com/patent/CN121393621B/zh">CN 121393621 B</a> · 2026 年 3 月 17 日授权</p>
+        </article>
+        <article class="entry">
+          <h3>满足流域尺度的湖泊中化学物质环境暴露浓度模拟方法</h3>
+          <p>共同发明人，署名第六。基于湖区几何、水位与流域来水刻画分区水体及物质交换；在滇池研究中用于衔接河网入湖通量与受纳湖区响应。</p>
+          <p class="sub"><a href="https://patents.google.com/patent/CN120317191B/zh">CN 120317191 B</a> · 2025 年 9 月 23 日授权</p>
+        </article>
+      </section>
+    </main>
+  </div>
+  <footer class="wrap">
+    <span>石涛 · 更新于 2026 年 12 月</span>
+    <a href="#top">回到顶部</a>
+  </footer>
+</body>
+</html>

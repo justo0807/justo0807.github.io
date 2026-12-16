@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TFA in the Beijing capital region · Tao Shi | Beijing Normal University</title>
+  <meta name="description" content="TFA in the Beijing capital region · Tao Shi, Beijing Normal University. Watershed hydrology, contaminant fate, spatial intelligence and scientific agents.">
+  <link rel="alternate" hreflang="zh-CN" href="./haihe-cn.html">
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48 64x64 256x256" type="image/x-icon">
+  <link rel="icon" href="./assets/avatar-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="./assets/avatar-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/avatar-180.png" sizes="180x180">
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./script.js"></script>
+</head>
+<body id="top" class="haihe">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap navline">
+      <nav aria-label="Main navigation">
+        <a href="./index.html">About</a>
+        <a href="./haihe.html" aria-current="page">Thesis</a>
+        <a href="./papers.html">Papers</a>
+        <a href="./software.html">Software</a>
+        <a href="./notes.html">Notes</a>
+        <a href="./doctoral.html">PhD plans</a>
+      </nav>
+      <div class="tools">
+        <a class="language" aria-label="中文" href="./haihe-cn.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+        <button class="theme-switch" type="button" hidden></button>
+      </div>
+    </div>
+  </header>
+  <div class="wrap columns">
+    <aside class="profile" aria-label="Tao Shi">
+      <a class="name" href="./index.html">Tao Shi <span lang="zh-CN">石涛</span></a>
+      <div class="affiliation">
+        <strong>Beijing Normal University</strong>
+        <p>School of National Safety and Emergency Management</p>
+        <p>Master’s student · National Security Technology</p>
+        <p>Expected graduation · June 2027</p>
+        <p>Advisor · <a href="https://nsem.bnu.edu.cn/js/2bf40260c46b472b887e347b502f94ae.htm">Prof. Yaobin Meng</a></p>
+      </div>
+      <div class="contacts">
+        <a href="mailto:tao_s@mail.bnu.edu.cn">tao_s@mail.bnu.edu.cn</a>
+        <div class="profiles">
+          <a href="https://orcid.org/0009-0003-7981-3054">ORCID</a>
+          <a href="https://www.scopus.com/authid/detail.uri?authorId=59693701400">Scopus</a>
+          <a href="https://github.com/justo0807" class="github"><img src="./assets/avatar-32.png" alt="" width="18" height="18">GitHub</a>
+        </div>
+      </div>
+    </aside>
+    <main id="main">
+      <p class="kicker">Master’s thesis in progress · Proposal rated Excellent</p>
+      <h1>Modeling the environmental risks of TFA in the Beijing capital region with SWAT-KM</h1>
+      <p class="lede">Tracing trifluoroacetic acid (TFA) observed at a river gauge back to its origin is non-trivial: fluorinated precursors may be released far from where TFA forms and deposits, and once in the channel network, engineered diversions can route water and mass across drainage divides.</p>
+      <p>This thesis quantifies how distinct source pathways contribute to aquatic exposure across the northern Hai River basin. Having constructed the regional hydrological model and compiled station and reservoir records, current work focuses on building the dynamic emissions inventory and coupling it to SWAT-KM.</p>
+
+      <figure class="hero">
+        <a href="./assets/haihe-en.png" class="enlarge" aria-label="Enlarge figure · Gauges, reservoirs, river reaches and transfer routes in the northern Hai River basin"><img src="./assets/haihe-en.png" width="3807" height="2626" alt="Gauges, reservoirs, river reaches and transfer routes in the northern Hai River basin" loading="eager"></a>
+        <figcaption>Fig. 1. Northern Hai River basin, showing gauging stations, reservoirs and inter-basin water transfer routes (schematic in part). The two Fengzhen gauges form one composite series; mapped reservoirs include structures beyond the 12 with storage records analyzed below.</figcaption>
+      </figure>
+
+      <section id="hydrology">
+        <h2>Following water across drainage divides</h2>
+        <p>The model spans approximately 82,600 km² across the Yongding, Chaobai, North Canal and Jiyun river systems, discretized into 78 subbasins and 1,566 hydrologic response units. Simulations begin in 2000 with a six-year warm-up period, followed by monthly evaluations from 2006 through 2024.</p>
+        <p>At Sanjiadian, gauges immediately upstream and downstream of the diversion intake correspond to distinct routing outputs. Tracking both withdrawal and receipt nodes in the daily routing files is essential: even when annual transfer volumes match, a one-day timing offset distorts daily water balances.</p>
+        <p>Water quality coupling imposes a stricter requirement. Even when two diversion routes convey identical volumes, the chemical load delivered to the receiving reach depends on source-water concentrations at the exact time of transfer.</p>
+      <figure class="fig">
+        <a href="./assets/diversions-en.png" class="enlarge" aria-label="Enlarge figure · Three enlarged river networks and a key to the transfer connections"><img src="./assets/diversions-en.png" width="3856" height="2819" alt="Three enlarged river networks and a key to the transfer connections" loading="lazy"></a>
+        <figcaption>Fig. 2. Insets B–D detail the Fengzhen–Cetian area, the Jingmi diversion canal and northern Beijing, and the lower network around Tianjin; panel E indexes transfer links, including the Sanjiadian diversion (T03).</figcaption>
+      </figure>
+      </section>
+
+      <section id="records">
+        <h2>Matching observations to the model network</h2>
+        <p>Hydrological yearbooks were transcribed, audited for channel totals and station relocations, and mapped to model reach inlets, outlets or reservoirs. At Fengzhen, the comparison merges records from the Yinma and Heihe rivers; all 76 available monthly discharge records fall between June and September, with sediment data overlapping in 69 months.</p>
+        <table>
+          <thead><tr><th scope="col">Series</th><th scope="col" class="n">Sites</th><th scope="col" class="n">Site-months</th><th scope="col">Use</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Discharge</th><td class="n">24</td><td class="n">5,320</td><td>Evaluate water volume and seasonal timing</td></tr>
+            <tr><th scope="row">Sediment</th><td class="n">12</td><td class="n">621</td><td>Constrain sediment transport at paired flow sites</td></tr>
+            <tr><th scope="row">Reservoir storage</th><td class="n">12</td><td class="n">2,736</td><td>Compare simulated storage on recorded dates</td></tr>
+            <tr><th scope="row">Prescribed release</th><td class="n">12</td><td class="n">2,736</td><td>Specify regulated reservoir outflows</td></tr>
+          </tbody>
+        </table>
+        <p class="sub">One site-month denotes one usable monthly record for a given site and variable (some months reflect sparse sampling days). Prescribed releases serve as model boundary inputs and are excluded from independent validation.</p>
+      <figure class="fig">
+        <a href="./assets/haihe-coverage-en.png" class="enlarge" aria-label="Enlarge figure · Annual counts of months with flow, sediment and storage records, 2006 to 2024"><img src="./assets/haihe-coverage-en.png" width="1780" height="856" alt="Annual counts of months with flow, sediment and storage records, 2006 to 2024" loading="lazy"></a>
+        <figcaption>Fig. 3. Annual availability of discharge, sediment and reservoir storage site-months (2006–2024). Shading is normalized by the maximum possible count per row; missing periods are unshaded.</figcaption>
+      </figure>
+      </section>
+
+      <section id="calibration">
+        <h2>Resolving equifinality with multi-source constraints</h2>
+        <p>Because distinct parameter sets can yield similar outlet hydrographs while storing different volumes upstream, calibration is structured hierarchically: tributary subbasins are screened first, and candidate ensembles are then re-evaluated across the full network against storage, discharge and sediment jointly. One targeted search spanned 1,090 valid trials across ten batches, providing a baseline computational budget for future automated optimization comparisons.</p>
+        <p>Google Earth Engine was used to assemble scale-matched satellite diagnostics: PML and MOD16 for evapotranspiration, SMAP for soil moisture, JRC and Dynamic World for reservoir surface area, and GRACE for regional water storage anomalies (which constrain basin-scale storage trends without resolving individual reservoirs).</p>
+      <figure class="fig">
+        <a href="./assets/land-cover-en.png" class="enlarge" aria-label="Enlarge figure · Full-basin land cover in 2000 and 2025 and the shares of six land-cover groups at five-year intervals"><img src="./assets/land-cover-en.png" width="2760" height="1690" alt="Full-basin land cover in 2000 and 2025 and the shares of six land-cover groups at five-year intervals" loading="lazy"></a>
+        <figcaption>Fig. 4. Basin land cover in 2000 and 2025 (matching the Fig. 1 projection and extent), with five-year class shares derived from 30 m CLCD grids. The 2025 snapshot provides land-surface context beyond the 2006–2024 hydrological comparison.</figcaption>
+      </figure>
+        <p>Between 2000 and 2025, impervious surface share increases from 6.8% to 11.4% of the mapped basin. For contaminant transport, the spatial connectivity of newly urbanized areas to storm drains, channels and intakes matters as much as aggregate area change.</p>
+      </section>
+
+      <section id="inventory">
+        <h2>From product use to receiving waters</h2>
+        <p>Annual material flows are being compiled for 2000–2024. For refrigerants and other long-lived stocks, the accounting separates annual sales, in-use stocks, operational leakage and end-of-life recovery, converting literature molar yields to mass yields for each precursor before estimating TFA formation potential.</p>
+        <p>Spatial attribution remains critical: atmospherically formed TFA may deposit outside the basin, fluorinated pesticide fluxes depend on the overlap between application timing and runoff generation, and wastewater pathways are traced from upstream users through treatment plants to avoid double-counting loads at outfalls.</p>
+      <figure class="fig">
+        <a href="./assets/tfa-en.png" class="enlarge" aria-label="Enlarge figure · Possible pathways linking precursor use, chemical formation and transport to receiving waters"><img src="./assets/tfa-en.png" width="1760" height="755" alt="Possible pathways linking precursor use, chemical formation and transport to receiving waters" loading="lazy"></a>
+        <figcaption>Fig. 5. Source pathways under investigation. Arrows denote process linkages rather than quantitative source shares.</figcaption>
+      </figure>
+      </section>
+
+      <section id="exposure">
+        <h2>Planned exposure and risk scenarios</h2>
+        <p>Controlled scenario experiments will hold annual subbasin TFA mass constant while shifting release timing from wet to dry seasons, comparing downstream concentrations, cumulative mass export and exceedance durations under alternative water-transfer schedules.</p>
+        <p>Ecological screening focuses on concentration–duration regimes experienced by aquatic biota, whereas human exposure assessment requires separate tracking of source-water intakes, treatment efficacy and supply networks. Where competing source inventories explain river observations equally well, remaining equifinality and observation gaps will be reported explicitly.</p>
+      </section>
+    </main>
+  </div>
+  <footer class="wrap">
+    <span>Tao Shi · Updated December 2026</span>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>

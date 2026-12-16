@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Software, open source and patents · Tao Shi | Beijing Normal University</title>
+  <meta name="description" content="Software, open source and patents · Tao Shi, Beijing Normal University. SWAT-KM Workbench, SWAT-CUP Studio, SWAT-KM Analyzer, open-source scientific tools and granted patents.">
+  <link rel="alternate" hreflang="zh-CN" href="./software-cn.html">
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48 64x64 256x256" type="image/x-icon">
+  <link rel="icon" href="./assets/avatar-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="./assets/avatar-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/avatar-180.png" sizes="180x180">
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./script.js"></script>
+</head>
+<body id="top" class="software">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap navline">
+      <nav aria-label="Main navigation">
+        <a href="./index.html">About</a>
+        <a href="./haihe.html">Thesis</a>
+        <a href="./papers.html">Papers</a>
+        <a href="./software.html" aria-current="page">Software</a>
+        <a href="./notes.html">Notes</a>
+        <a href="./doctoral.html">PhD plans</a>
+      </nav>
+      <div class="tools">
+        <a class="language" aria-label="中文" href="./software-cn.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+        <button class="theme-switch" type="button" hidden></button>
+      </div>
+    </div>
+  </header>
+  <div class="wrap columns">
+    <aside class="profile" aria-label="Tao Shi">
+      <a class="name" href="./index.html">Tao Shi <span lang="zh-CN">石涛</span></a>
+      <div class="affiliation">
+        <strong>Beijing Normal University</strong>
+        <p>School of National Safety and Emergency Management</p>
+        <p>Master’s student · National Security Technology</p>
+        <p>Expected graduation · June 2027</p>
+        <p>Advisor · <a href="https://nsem.bnu.edu.cn/js/2bf40260c46b472b887e347b502f94ae.htm">Prof. Yaobin Meng</a></p>
+      </div>
+      <div class="contacts">
+        <a href="mailto:tao_s@mail.bnu.edu.cn">tao_s@mail.bnu.edu.cn</a>
+        <div class="profiles">
+          <a href="https://orcid.org/0009-0003-7981-3054">ORCID</a>
+          <a href="https://www.scopus.com/authid/detail.uri?authorId=59693701400">Scopus</a>
+          <a href="https://github.com/justo0807" class="github"><img src="./assets/avatar-32.png" alt="" width="18" height="18">GitHub</a>
+        </div>
+      </div>
+    </aside>
+    <main id="main">
+      <h1>Software and patents</h1>
+      <p class="lede">Research software, open-source utilities and patented methods developed to streamline yearbook digitization, multi-site uncertainty analysis and multimedia watershed modeling.</p>
+
+      <section id="software">
+        <h2>Research software</h2>
+        <article class="entry" id="workbench">
+          <h3>SWAT-KM Workbench</h3>
+          <p class="byline">Desktop application · Version 1.5</p>
+          <p>A desktop modeling environment built around the group’s SWAT-KM executable. Each simulation project runs on an isolated working copy, exposing model controls and lake-zone configurations while archiving input files upon queuing so configuration and output differences between runs can be audited over shared dates.</p>
+          <p>The integrated analysis module parses daily, monthly and annual model output tables, tracking chemical concentrations across river reaches, reservoirs, zoned lake water and sediment, soils and air with explicit unit conversions.</p>
+      <figure class="clip">
+        <a href="./assets/workbench.webp" class="enlarge" aria-label="Enlarge figure · SWAT-KM Workbench. Daily and monthly plots for two synthetic tracers in a zoned lake."><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/workbench.png"><img src="./assets/workbench.webp" width="1340" height="750" alt="SWAT-KM Workbench. Daily and monthly plots for two synthetic tracers in a zoned lake." loading="lazy"></picture></a>
+        <figcaption>Interface demo: switching between daily and monthly trajectories across tracers in a 12-zone lake system (synthetic test case; click to enlarge).</figcaption>
+      </figure>
+        </article>
+
+        <article class="entry" id="studio">
+          <h3>SWAT-CUP Studio</h3>
+          <p class="byline">Software copyright registration 2026SR1185763 · Registered version 1.0</p>
+          <p>A multi-site calibration and uncertainty-analysis interface for SWAT-CUP projects. It visualizes station hydrographs and 95PPU prediction intervals alongside site-specific performance metrics, supports global sensitivity screening and updates parameter bounds for subsequent SUFI-2 iterations.</p>
+      <figure class="clip">
+        <a href="./assets/studio.webp" class="enlarge" aria-label="Enlarge figure · SWAT-CUP Studio. Two discharge series, a scatterplot and a multi-objective comparison."><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/studio.png"><img src="./assets/studio.webp" width="1700" height="816" alt="SWAT-CUP Studio. Two discharge series, a scatterplot and a multi-objective comparison." loading="lazy"></picture></a>
+        <figcaption>Interface demo: multi-site hydrographs, 95PPU uncertainty bands, and multi-objective parameter screening (standard SWAT-CUP SUFI-2 benchmark; click to enlarge).</figcaption>
+      </figure>
+        </article>
+
+        <article class="entry" id="analyzer">
+          <h3>SWAT-KM Analyzer 4.4</h3>
+          <p class="byline">Software copyright application accepted for processing in 2026</p>
+          <p>A model–observation evaluation tool that aligns field samples with SWAT-KM outputs by date, station, environmental compartment and chemical species. Samples with exact collection dates are plotted on daily trajectories, while month-only records are paired with corresponding monthly summaries.</p>
+      <figure class="clip">
+        <a href="./assets/analyzer.webp" class="enlarge" aria-label="Enlarge figure · SWAT-KM Analyzer. Time series at two sites, pooled comparisons and a correlation view."><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/analyzer.png"><img src="./assets/analyzer.webp" width="1494" height="852" alt="SWAT-KM Analyzer. Time series at two sites, pooled comparisons and a correlation view." loading="lazy"></picture></a>
+        <figcaption>Interface demo: multi-site observation–simulation matching, pooled scatter diagnostics, and correlation heatmaps (5-site, 730-day synthetic dataset; click to enlarge).</figcaption>
+      </figure>
+        </article>
+
+        <article class="entry" id="warning">
+          <h3>Dianchi contaminant mapping and early warning software</h3>
+          <p class="byline">Version 1.0 · Software copyright registration 2025SR2407520</p>
+          <p>Contributed to the watershed simulation backend, spatial diagnostics and risk-warning workflows. The platform links chemical configuration and historical replay with monitoring network design and basin-scale exposure assessment.</p>
+      <figure class="clip">
+        <a href="./assets/warning.webp" class="enlarge" aria-label="Enlarge figure · Dianchi software. Home screen, chemical setup, historical replay and warning map."><picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/warning.png"><img src="./assets/warning.webp" width="1660" height="936" alt="Dianchi software. Home screen, chemical setup, historical replay and warning map." loading="lazy"></picture></a>
+        <figcaption>Interface overview: contaminant configuration, historical replay, and basin warning workspace (sanitized workspace views without study concentration or risk layers; click to enlarge).</figcaption>
+      </figure>
+          <p>Also contributed to the Dianchi BPA spatial prediction and early warning case study, submitted by the Yunnan Department of Ecology and Environment to the Ministry of Ecology and Environment on 14 January 2026 as an attachment to the pilot project report.</p>
+        </article>
+      </section>
+
+      <section id="open-source">
+        <h2>Open-source projects</h2>
+        <article class="entry">
+          <h3><a href="https://github.com/justo0807/swatcup-auto-calibrator">SWAT-CUP Auto Calibrator</a></h3>
+          <p>Python calibration utilities structured for programmatic and agent-assisted execution. Automates parallel SUFI-2 trials in isolated project copies, scores multi-station trade-offs and contracts parameter ranges across iterations.</p>
+        </article>
+        <article class="entry">
+          <h3><a href="https://github.com/justo0807/hydro-yearbook-digitizer">Hydro Yearbook Digitizer</a></h3>
+          <p>A provenance-preserving workflow for transcribing scanned hydrological yearbooks and joining multi-page tables. Retains source page and cell coordinates for every value, verifies monthly/annual totals and distinguishes recorded zeros from missing or suspended observations.</p>
+        </article>
+      </section>
+
+      <section id="patents">
+        <h2>Granted invention patents</h2>
+        <article class="entry">
+          <h3>Assimilating measured chemical concentrations in watershed simulations</h3>
+          <p>Co-inventor, listed third. Updates watershed model states on sampling dates via incremental variational assimilation before resuming forward process simulation.</p>
+          <p class="sub"><a href="https://patents.google.com/patent/CN121393621B/en">CN 121393621 B</a> · Granted 17 March 2026</p>
+        </article>
+        <article class="entry">
+          <h3>Estimating chemical exposure across lake zones within a watershed</h3>
+          <p>Co-inventor, listed sixth. Represents inter-zone water and mass exchange using lake geometry, water levels and catchment inflows; applied in the Dianchi study to couple river inlets with receiving lake zones.</p>
+          <p class="sub"><a href="https://patents.google.com/patent/CN120317191B/en">CN 120317191 B</a> · Granted 23 September 2025</p>
+        </article>
+      </section>
+    </main>
+  </div>
+  <footer class="wrap">
+    <span>Tao Shi · Updated December 2026</span>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>

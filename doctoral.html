@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Self-Evolving Scientific Agents for Complex Earth Systems · Tao Shi | Beijing Normal University</title>
+  <meta name="description" content="Tao Shi’s proposed research on spatial intelligence, active experimental design and recursive self-improvement in Earth systems, starting with river tracer experiments.">
+  <link rel="alternate" hreflang="zh-CN" href="./doctoral-cn.html">
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48 64x64 256x256" type="image/x-icon">
+  <link rel="icon" href="./assets/avatar-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="./assets/avatar-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/avatar-180.png" sizes="180x180">
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./doctoral.css">
+  <script defer src="./doctoral.js"></script>
+  <script defer src="./script.js"></script>
+</head>
+<body id="top" class="doctoral">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap navline">
+      <nav aria-label="Main navigation">
+        <a href="./index.html">About</a>
+        <a href="./haihe.html">Thesis</a>
+        <a href="./papers.html">Papers</a>
+        <a href="./software.html">Software</a>
+        <a href="./notes.html">Notes</a>
+        <a href="./doctoral.html" aria-current="page">PhD plans</a>
+      </nav>
+      <div class="tools">
+        <a class="language" aria-label="中文" href="./doctoral-cn.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+        <button class="theme-switch" type="button" hidden></button>
+      </div>
+    </div>
+  </header>
+  <div class="wrap columns">
+    <aside class="profile" aria-label="Tao Shi">
+      <a class="name" href="./index.html">Tao Shi <span lang="zh-CN">石涛</span></a>
+      <div class="affiliation">
+        <strong>Beijing Normal University</strong>
+        <p>School of National Safety and Emergency Management</p>
+        <p>Master’s student · National Security Technology</p>
+        <p>Expected graduation · June 2027</p>
+        <p>Advisor · <a href="https://nsem.bnu.edu.cn/js/2bf40260c46b472b887e347b502f94ae.htm">Prof. Yaobin Meng</a></p>
+      </div>
+      <div class="contacts">
+        <a href="mailto:tao_s@mail.bnu.edu.cn">tao_s@mail.bnu.edu.cn</a>
+        <div class="profiles">
+          <a href="https://orcid.org/0009-0003-7981-3054">ORCID</a>
+          <a href="https://www.scopus.com/authid/detail.uri?authorId=59693701400">Scopus</a>
+          <a href="https://github.com/justo0807" class="github"><img src="./assets/avatar-32.png" alt="" width="18" height="18">GitHub</a>
+        </div>
+      </div>
+    </aside>
+    <main id="main">
+      <p class="kicker">Proposed doctoral research · AI for Science</p>
+      <h1>Self-Evolving Scientific Agents for Complex Earth Systems</h1>
+      <p class="lead-question">How can a scientific agent learn to design better experiments?</p>
+      <p class="lede">Two models reproduce the same outlet signal but send a tracer down different branches. With one sample left, where and when should an agent take it? Could mistakes on one river teach it to devise a better sampling strategy on the next?</p>
+
+      <section id="background">
+        <h2>From the laboratory to the watershed</h2>
+        <ol class="trajectory" aria-label="Research background and proposed work">
+          <li><span>Bachelor’s · Environmental Engineering</span><strong>Control an experiment</strong>I varied the thickness and composition of copper–cobalt coatings to study PFOA removal.</li>
+          <li><span>Master’s · National Security Technology</span><strong>Assess the evidence</strong>I match hydrological records to river reaches, reservoirs and water transfers.</li>
+          <li><span>Proposed PhD · Scientific Agents</span><strong>Design the next test</strong>Which measurement would best distinguish competing explanations?</li>
+        </ol>
+        <p>In my <a href="./papers.html#pfoa">electrocatalysis experiments</a>, I could vary one condition at a time. In the <a href="./haihe.html#records">northern Hai River basin</a>, what I can test often depends on when others sampled. I combined records from two gauges at Fengzhen. Across 19 years, all 76 usable months of discharge data fell between June and September. A close fit in those months tells me little about dry-season baseflow.</p>
+      </section>
+
+      <section id="tracer">
+        <h2>One more sample</h2>
+        <p>Imagine a repeatable tracer experiment. The injection line feeds just one branch, but we don’t know which. On the first run we monitor only the outlet. Both routes explain the signal. On the next run, I would sample the upper branch at P when I expect the pulse to pass. Arrive too late, and either route could yield a blank sample.</p>
+        <figure class="tracer">
+          <a class="enlarge" href="./assets/paths-en.svg" aria-label="Enlarge the two-route tracer diagram">
+            <picture>
+              <source media="(max-width: 680px)" srcset="./assets/paths-en-mobile.svg#still">
+              <img src="./assets/paths-en.svg#still" width="880" height="354" loading="lazy" alt="Only route A carries the tracer through the upper sampling point P. Route B follows the lower branch. The two signals at the outlet coincide.">
+            </picture>
+          </a>
+          <figcaption><strong>Fig. 1 · Idealized tracer experiment.</strong> Both branches carry water. The blue line follows the tracer. The input and flow conditions stay the same across runs. The routes have identical travel times, dilution and dispersion, with no tracer loss. The curves are schematic.</figcaption>
+        </figure>
+        <p>With equally likely routes and perfect detection during the pulse, sampling at P resolves one bit of uncertainty. Repeating the outlet measurement resolves none. In practice, costs, uncertain arrival times and measurement noise can change the choice.</p>
+      </section>
+
+      <section id="framework">
+        <h2>From observations to decisions</h2>
+        <p>I use <a href="./software.html#workbench">SWAT-KM Workbench</a> to archive control files for each run and <a href="./software.html#analyzer">Analyzer</a> to check predictions against observations. I want an agent to use these tools to revise its assessment after each observation and choose what to measure next.</p>
+        <figure class="plan">
+          <div class="flow">
+            <div class="setting"><strong>Physical environment</strong><span>River network, boundary conditions, simulator and available observations</span></div>
+            <div class="pair">
+              <div><strong>Scientific Harness</strong><span>Run tools and record inputs and costs</span></div>
+              <div><strong>Spatial Intelligence</strong><span>Represent connectivity, geometry and physical fields</span></div>
+            </div>
+            <div class="cycle">
+              <div class="choice"><strong>Active Experimental Design</strong><span>Choose when and where to sample</span></div>
+              <div class="judge"><strong>Scientific Evaluator</strong><span>Check mass balance, cost and validation performance</span></div>
+              <div class="feedback"><strong>Policy revision and RSI</strong><span>Test changes on development tasks before updating the policy or its editor</span></div>
+            </div>
+            <div class="transfer"><strong>Independent transfer test</strong><span>Unseen networks, held-out sites and other physical systems</span></div>
+          </div>
+          <figcaption><strong>Fig. 2 · Proposed framework.</strong> The harness records experiments. The evaluator uses fixed criteria. Only development results inform revisions. The editor never sees final test outcomes.</figcaption>
+        </figure>
+      </section>
+
+      <section id="spatial">
+        <h2><span class="rq" aria-hidden="true">01</span>What should change when a map is redrawn?</h2>
+        <p>Given a network, an agent can trace downstream paths. Inferring an unknown connection is harder. The agent sees candidate networks, boundary conditions and observations to date. An independent simulator holds the true route.</p>
+        <p>I plan to combine <a href="./notes.html#spatial-3d">spatial geometry</a> with a directed graph, velocities and concentrations. For a known network, predictions should change when I reroute flow without redrawing the map. They should agree at matched nodes when only the drawing changes and topology, physical lengths, hydraulics and sources stay fixed. I would test changes in actual channel length separately. I will check reachability against graph search and compare arrival-time errors at unobserved sites with those of a process model.</p>
+      </section>
+
+      <section id="experiment">
+        <h2><span class="rq" aria-hidden="true">02</span>Which observation is worth its cost?</h2>
+        <p>A simulation predicts what would happen under one hypothesis. Testing it requires an observation from the independent environment or a withheld field record. Only past evidence is available when choosing the next sample.</p>
+        <p>Drawing on river network observability<sup><a aria-label="Reference 1" href="#ref-1">[1]</a></sup> and sequential Bayesian design<sup><a aria-label="Reference 2" href="#ref-2">[2]</a></sup>, I will compare the agent with random sampling, fixed sites, maximum prediction disagreement and greedy expected information gain. Each method gets the same sampling and computing budgets, including reasoning, simulation and verification.</p>
+        <p>Where the observations can distinguish routes, I will measure how often each method identifies the right one. Where they cannot, I will count unsupported claims and abstentions separately. If <a href="./notes.html#agents">a fixed rule using the same tools</a> does equally well, I have little evidence that the agent adds value.</p>
+      </section>
+
+      <section id="rsi">
+        <h2><span class="rq" aria-hidden="true">03</span>Can an agent get better at revising a policy?</h2>
+        <p>My calibration tools use simulation results to narrow parameter ranges. To test recursive self-improvement (RSI), I need to distinguish two programs. The <em>policy</em> chooses where and when to sample. The <em>editor</em> revises that policy. The policy can improve while the editor’s ability stays the same.<sup><a aria-label="Reference 3" href="#ref-3">[3]</a> <a aria-label="Reference 4" href="#ref-4">[4]</a></sup></p>
+        <p>I will compare a fixed policy, case retrieval, a fixed editor and an editor that can revise itself. The original and revised editors will each receive copies of the same previously unseen policies, with matched random seeds, base models, histories and budgets. I will estimate the paired difference in gains on new networks and its uncertainty. Consistently larger gains would support improved editing ability on these tasks. Lower costs alone would count as an efficiency gain.</p>
+      </section>
+
+      <section id="transfer">
+        <h2>From synthetic networks to field records</h2>
+        <p>I will separate development, validation and test networks by topology family. If synthetic tests support the approach, I plan to replay observations from the northern Hai River basin or <a href="./papers.html#dianchi">Dianchi Lake</a>, reserving sites and periods for evaluation. Several source histories may still explain the data even when predictions improve.</p>
+        <p>Longer term, could the same strategy help place temperature sensors in a material whose internal thermal interface is unknown?</p>
+      </section>
+
+      <section id="reading">
+        <h2>Selected references</h2>
+        <ol class="reading-list">
+          <li id="ref-1"><a href="https://future-water.org/publication/2021-06-26-observability" lang="en">Observability-Based Sensor Placement Improves Contaminant Tracing in River Networks</a><br><span>M. Bartos &amp; B. Kerkez. <i>Water Resources Research</i> 57 (2021), e2020WR029551. DOI 10.1029/2020WR029551.</span></li>
+          <li id="ref-2"><a href="https://proceedings.mlr.press/v139/foster21a.html" lang="en">Deep Adaptive Design: Amortizing Sequential Bayesian Experimental Design</a><br><span>A. Foster, D. R. Ivanova, I. Malik &amp; T. Rainforth. ICML 2021, <i>PMLR</i> 139, 3384–3395.</span></li>
+          <li id="ref-3"><a href="https://arxiv.org/abs/2609.26457" lang="en">Recursive self-improvement of AI research agents</a><br><span>D. Srikanth, B. Zhao, D. Xu, Y. Wu &amp; Z. Jiang. arXiv:2609.26457 (2026) · Preprint</span></li>
+          <li id="ref-4"><a href="https://arxiv.org/abs/2612.06167" lang="en">Waiting for Gödel: Do Self-Improving Agents Improve at Improving?</a><br><span>A. Surina, T. Foster, L. Kirsch &amp; E. Hughes. arXiv:2612.06167 (2026) · Preprint</span></li>
+        </ol>
+      </section>
+    </main>
+  </div>
+  <footer class="wrap">
+    <span>Tao Shi · Updated December 2026</span>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,111 @@
+/* The proposal shares the site’s fonts, page grid and light/dark palette. */
+.doctoral {
+  --river:#215d77;
+  --edge:#7195a5;
+  --wash:#f0f5f7;
+  --update:#934430;
+  --test:#286553;
+}
+@media screen {
+  :root[data-theme="dark"] .doctoral {
+    --river:#a6d6e9; --edge:#86a4b2; --wash:#1e292e;
+    --update:#efb19d; --test:#9bd7bd;
+  }
+}
+.doctoral h1 {line-height:1.25;letter-spacing:-.023em}
+.lead-question {font:italic 1.27rem/1.48 var(--serif);color:var(--river);text-wrap:balance}
+:lang(zh-CN) .lead-question {font:600 1.15rem/1.6 var(--sans)}
+.doctoral main p.lede {margin-top:.62rem}
+.doctoral main h2 {display:block;text-wrap:pretty}
+.doctoral main h2::after {display:none}
+.doctoral main>section {margin-top:2.35rem}
+.doctoral sup {margin-left:.16em;font:600 .73em/1 var(--sans)}
+.doctoral sup a {text-decoration:none}
+.trajectory {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;
+  padding:0;margin:1.55rem 0 1.05rem;color:var(--copy);font:.94rem/1.63 var(--sans)
+}
+.trajectory li {position:relative;border-top:1px solid var(--edge);padding:.92rem 1.22rem .4rem 0}
+.trajectory li:last-child {padding-right:0}
+.trajectory li::before {content:"";position:absolute;left:0;top:-.32rem;width:.55rem;height:.55rem;
+  background:var(--river);border:1px solid var(--river);border-radius:50%;box-shadow:0 0 0 4px var(--page)}
+.trajectory li:last-child::before {background:var(--page)}
+.trajectory span {display:block;font-size:.85rem;line-height:1.45;color:var(--muted)}
+.trajectory strong {display:block;margin:.36rem 0 .18rem;font-size:1rem;line-height:1.46;color:var(--river)}
+@media (min-width:721px) {
+  .trajectory li {display:grid;grid-row:span 3;grid-template-rows:subgrid}
+}
+.tracer img {aspect-ratio:880/354}
+.tracer picture {display:block}
+.doctoral figcaption {line-height:1.65}
+.plan {margin-top:1.25rem}
+.flow {font:.93rem/1.46 var(--sans);text-align:center;--gap:2rem;--arm:3.65rem;--left:58%}
+.flow strong,.flow span {display:block}
+.flow strong {color:var(--river);font-size:1.01rem;line-height:1.32;text-wrap:balance}
+.flow span {margin-top:.24rem;text-wrap:balance}
+.setting,.pair>div,.choice,.judge,.feedback,.transfer {padding:.8rem .88rem;position:relative}
+.setting {border-block:1px solid var(--edge);background:var(--wash)}
+.pair {display:grid;grid-template-columns:1fr 1fr;position:relative;margin:var(--gap) 0}
+.pair>div {padding-block:.3rem}
+.pair>div+div {border-left:1px solid var(--rule)}
+.pair::before,.pair::after {content:"";position:absolute;left:25%;right:25%;height:calc(var(--gap) / 2);border:1.5px solid var(--edge)}
+.pair::before {bottom:100%;border-bottom:none}
+.pair::after {top:100%;border-top:none}
+.setting::after,.choice::before,.judge::before,.transfer::before {
+  content:"";position:absolute;left:50%;height:calc(var(--gap) / 2);border-left:1.5px solid var(--edge)
+}
+.setting::after {top:100%}
+.choice::before,.transfer::before {bottom:100%}
+.cycle {display:grid;grid-template-columns:var(--left) var(--arm) 1fr;row-gap:var(--gap)}
+.choice,.judge {grid-column:1;background:var(--wash);box-shadow:inset 3px 0 var(--river)}
+.choice {grid-row:1}
+.judge {grid-row:2}
+.judge::before {bottom:100%;height:var(--gap)}
+.choice::after,.judge::after,.feedback::before,.feedback::after {content:"";position:absolute;width:.48rem;height:.48rem;border:solid var(--edge);border-width:0 2px 2px 0}
+.choice::after,.judge::after {left:calc(50% - .27rem);top:-.74rem;transform:rotate(45deg)}
+.feedback {grid-area:1 / 3 / 3 / 4;align-self:stretch;padding:.85rem 0 .85rem 1rem;text-align:left;display:flex;flex-direction:column;justify-content:center}
+.feedback strong {color:var(--update)}
+.feedback::before,.feedback::after {border-color:var(--update)}
+.feedback::before {left:calc(-1 * var(--arm) + 3px);top:calc(24% - .26rem);transform:rotate(135deg)}
+.feedback::after {left:-.73rem;top:calc(76% - .38rem);transform:rotate(-45deg)}
+.feedback span::before {content:"";position:absolute;top:24%;bottom:24%;left:calc(-1 * var(--arm));width:var(--arm);border:1.5px solid var(--update);border-left:0}
+.transfer {margin-top:var(--gap);border:1px dashed var(--test)}
+.transfer strong {color:var(--test)}
+.transfer::before {height:var(--gap);left:calc(var(--left) / 2);border-left:1.5px dashed var(--test)}
+.doctoral .plan figcaption {border:0}
+.rq {color:var(--river);font:600 .91rem/1.4 var(--sans);font-variant-numeric:tabular-nums;vertical-align:.16em;padding-right:.8rem}
+.doctoral #spatial,.doctoral #experiment,.doctoral #rsi,.doctoral #transfer,.doctoral #reading {border-top:1px solid var(--rule);padding-top:1.8rem;margin-top:1.9rem}
+.reading-list {padding:0 0 0 1.65rem;margin:0;list-style:decimal}
+.reading-list li {font:1.045rem/1.47 var(--serif);padding-left:.36rem}
+.reading-list li+li {margin-top:1rem}
+.reading-list li::marker {font:600 .9rem var(--sans);color:var(--river)}
+.reading-list span {color:var(--muted);font:.87rem/1.48 var(--sans);overflow-wrap:anywhere}
+.reading-list li:target {background:var(--wash);outline:4px solid var(--wash)}
+@media (max-width:720px) {
+  .trajectory {display:block;margin-top:1.1rem}
+  .trajectory li {border-left:1px solid var(--edge);border-top:0;padding:0 0 1.15rem 1.15rem;margin-left:.38rem}
+  .trajectory li:last-child {border-color:transparent;padding-bottom:0}
+  .trajectory li::before {top:.28rem;left:-.35rem;box-shadow:0 0 0 3px var(--page)}
+  .trajectory strong {margin:.15rem 0}
+  .lead-question {font-size:1.14rem}
+  .flow {font-size:.87rem;--arm:1.8rem;--gap:1.7rem;--left:50%}
+  .flow strong {font-size:.92rem}
+  .setting,.pair>div,.choice,.judge,.feedback,.transfer {padding-inline:.4rem}
+  .feedback {padding:0 0 0 .68rem}
+  .trajectory li {text-wrap:pretty}
+}
+@media (max-width:680px) {
+  .tracer .enlarge {max-width:440px;margin-inline:auto}
+  .tracer img {aspect-ratio:440/708}
+  .doctoral main h2 {font-size:1.32rem}
+  .rq {padding-right:.48rem}
+  .reading-list {padding-left:1.2rem}
+  .reading-list li {font-size:1rem}
+  .doctoral main>section {margin-top:2rem}
+}
+@media print {
+ .plan,.tracer,.trajectory,.reading-list li {break-inside:avoid}
+ .flow {font-size:9pt;--gap:1.25rem}
+ .flow strong {font-size:10pt}
+ .choice,.judge,.setting {background:none}
+}

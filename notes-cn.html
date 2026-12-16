@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>科研札记 · 石涛 | 北京师范大学</title>
+  <meta name="description" content="科研札记 · 石涛，北京师范大学国家安全与应急管理学院：不确定性量化、异参同效、物理过程、数据同化、科学智能体与 3D 空间建模。">
+  <link rel="alternate" hreflang="en" href="./notes.html">
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48 64x64 256x256" type="image/x-icon">
+  <link rel="icon" href="./assets/avatar-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="./assets/avatar-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/avatar-180.png" sizes="180x180">
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./script.js"></script>
+</head>
+<body id="top" class="notes">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="masthead">
+    <div class="wrap navline">
+      <nav aria-label="主页栏目">
+        <a href="./cn.html">概况</a>
+        <a href="./haihe-cn.html">硕士研究</a>
+        <a href="./papers-cn.html">论文与项目</a>
+        <a href="./software-cn.html">软件与专利</a>
+        <a href="./notes-cn.html" aria-current="page">科研札记</a>
+        <a href="./doctoral-cn.html">博士设想</a>
+      </nav>
+      <div class="tools">
+        <a class="language" aria-label="English" href="./notes.html" lang="en" hreflang="en">EN</a>
+        <button class="theme-switch" type="button" hidden></button>
+      </div>
+    </div>
+  </header>
+  <div class="wrap columns">
+    <aside class="profile" aria-label="石涛的学术信息">
+      <a class="name" href="./cn.html">石涛 <span lang="en">Tao Shi</span></a>
+      <div class="affiliation">
+        <strong>北京师范大学</strong>
+        <p>国家安全与应急管理学院</p>
+        <p>硕士研究生 · 国家安全技术方向</p>
+        <p>预计 2027 年 6 月毕业</p>
+        <p>导师 · <a href="https://nsem.bnu.edu.cn/js/2bf40260c46b472b887e347b502f94ae.htm">孟耀斌教授</a></p>
+      </div>
+      <div class="contacts">
+        <a href="mailto:tao_s@mail.bnu.edu.cn">tao_s@mail.bnu.edu.cn</a>
+        <div class="profiles">
+          <a href="https://orcid.org/0009-0003-7981-3054">ORCID</a>
+          <a href="https://www.scopus.com/authid/detail.uri?authorId=59693701400">Scopus</a>
+          <a href="https://github.com/justo0807" class="github"><img src="./assets/avatar-32.png" alt="" width="18" height="18">GitHub</a>
+        </div>
+      </div>
+    </aside>
+    <main id="main">
+      <h1>科研札记</h1>
+      <p class="lede">围绕流域水文–新污染物耦合建模与科学智能体研究，记录不确定性量化、异参同效、物理过程守恒、数据同化、科研工作流优化及 3D 空间表征的方法思考。文中的流域实测统计、构造算例与拟开展试验均作明确区分。</p>
+
+      <nav class="note-toc" aria-label="札记目录">
+        <a href="#equifinality">01 · 异参同效与不确定性</a>
+        <a href="#storage">02 · 观测代表性与偏差</a>
+        <a href="#balance">03 · 物理过程与守恒</a>
+        <a href="#wind">04 · 河床风蚀模块</a>
+        <a href="#assimilation">05 · 同化与代理模型</a>
+        <a href="#agents">06 · 科学智能体与优化</a>
+        <a href="#spatial-3d">07 · 3D 建模与空间表征</a>
+      </nav>
+
+      <article id="equifinality">
+        <p class="note-tag">不确定性量化 · 多目标约束</p>
+        <h2>异参同效与多目标不确定性量化</h2>
+        <p>仅依据流域出口径流进行率定极易引发异参同效（Equifinality）：多组截然不同的参数可以在出口拟合出相近的流量过程线，却在蒸散发、地下水补给、水库蓄泄与人类取用水之间给出迥异的水量分配。当模拟出口流量偏低时，下调蒸散发往往也能改善拟合度，即便真实偏差源自重复扣除的引水量或漏计的退水过程。</p>
+        <p>为压缩可行参数空间并区分模型结构误差与参数不确定性，我将率定视为多目标约束问题。在海河北系研究中，先核对同期取退水与调水边界，再分支流检验径流响应，随后在全流域尺度联合对照多站径流、输沙与水库蓄量，结合 SUFI-2 的 95PPU 区间量化参数不确定性。同时引入尺度匹配的多源遥感产品——以 PML 与 MOD16 检验蒸散发、SMAP 约束土壤水分、GRACE 对照区域水储量异常——对内部水文通量作交叉诊断，并留意遥感产品与模型共享气象输入可能带来的相关性。</p>
+      </article>
+
+      <article id="storage">
+        <p class="note-tag">观测代表性 · 构造算例</p>
+        <h2>观测代表性、采样偏差与率定口径一致性</h2>
+        <p>整理海河北系水文年鉴时，17 座水库中有 12 座可与模型河网匹配，序列各跨 228 个月；但汇总表往往将“全月仅测 3 天”与“逐日连续观测”同等计为一个有效月。类似地，在丰镇合站断面，19 年间共有的 76 个月径流记录全部集中在汛期（6 至 9 月），其中 69 个月伴随输沙资料——即便汛期拟合精度很高，枯水期基流与非汛期输沙依然缺乏观测约束。</p>
+        <p>以一个 30 天的构造算例说明采样时刻对偏差符号的影响：设第 1 日模拟库容为 1 亿 m³ 并逐日增加 100 万 m³，而实测值始终比同日模拟值低 200 万 m³。当三次采样从月初移至月末，整月均值之差甚至会改变正负号：</p>
+        <table>
+          <thead><tr><th scope="col">采样日期</th><th scope="col" class="n">实测均值</th><th scope="col" class="n">整月均值差</th><th scope="col" class="n">同日匹配偏差</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2、5、8 日</th><td class="n">102</td><td class="n">+12.5</td><td class="n">+2</td></tr>
+            <tr><th scope="row">24、27、30 日</th><td class="n">124</td><td class="n">−9.5</td><td class="n">+2</td></tr>
+          </tbody>
+        </table>
+        <p class="sub">单位：百万立方米。整月模拟均值为 114.5；同日匹配偏差仅依据采样日当天的模拟与实测差值计算。</p>
+        <p>因此，参数率定必须严格按实测采样日期抽取对应模拟值，而非直接与整月均值比较；水量平衡核算则需使用时段初末的实际蓄量差。在多轮 SUFI-2 迭代中，固定各变量对应的评价窗口与站网口径，才能确保目标函数的变化真实反映参数更新而非样本变动。</p>
+      </article>
+
+      <article id="balance">
+        <p class="note-tag">物理过程 · 数值核查</p>
+        <h2>耦合模型中的物理过程一致性与质量守恒</h2>
+        <p>在 SWAT-KM 等水文–化学耦合模型中，数值实现细节若未受严格检验，很容易被误读为物理过程。以跨流域引调水为例，三家店取水口上下游断面对应不同的河段输出，供水扣除与受水记入若错位一天，日尺度水量收支便会失衡；而在污染物模拟中，即便两次调水水量相同，源水在调水当日的浓度差异也会显著改变受水河段的入汇负荷。</p>
+        <p>在分析多年尺度物质收支前，我先在单河段、单物质的日步长尺度执行守恒核查：日末存量必须等于日初存量加上全天输入、输出与转化通量的积分，水体沉降损失的质量应在底泥相中等量出现。针对 Fortran 代码中河道演算、状态更新与文件输出先后次序可能造成的错位，从首次出现收支偏差的日期逆向追踪；在多物质算例中交换化学物质数组排列顺序，若偏差随数组索引移动，则可立即定位编号读写或存储越界问题。</p>
+      </article>
+
+      <article id="wind">
+        <p class="note-tag">裸露河床 · 模块设计</p>
+        <h2>间歇性河道风蚀模块与跨介质再迁移</h2>
+        <p>在海河北系等半干旱且受工程强调控的流域，河段常出现低水位甚至阶段性断流，使赋存新污染物的底泥暴露于风蚀作用。要在 SWAT-KM 中刻画这一路径，不能仅以“断面流量为零”作为开关，而需结合河道水力几何与水位–面积关系，动态追踪裸露床面面积、持续暴露时长与表层含水率阈值，并考虑污染物在不同粒径颗粒相上的分配差异。</p>
+        <p>在拟议的模块设计中，风蚀起沙过程将裸露床面的颗粒态污染物搬运至邻近陆域或河段单元，并在后续降雨产流与河道回水时追踪再沉降与重悬浮。在接入流域侵蚀与沉降实测资料标定参数前，将先在封闭计算域开展干湿交替数值试验：令裸露单元向邻近单元输沙后再重新淹没，检验气–陆–水–底泥跨介质界面上的总质量在经历多轮干湿循环后是否严格守恒。</p>
+      </article>
+
+      <article id="assimilation">
+        <p class="note-tag">数据同化 · 物理约束代理模型</p>
+        <h2>数据同化与物理约束下的科学机器学习代理</h2>
+        <p>将过程模型与实测数据融合时，观测算子与物理守恒同样关键。湖湾某时刻的过滤水样与模型输出的全湖分区日均浓度，在空间支撑、相态划分与时间代表性上均存在尺度差异。基于增量变分同化方法（专利 <a href="https://patents.google.com/patent/CN121393621B/zh">CN 121393621 B</a>），在水量不变的前提下更新水体浓度会改变水相化学存量；因此必须显式记录“同化增量”，避免将状态修正误判为上游未知排放源。</p>
+        <p>在过程同化之外，我也探索了结合 SHAP 归因的 XGBoost 与 LSTM 代理模型，用于加速高维参数敏感性筛查与非线性响应分析。纯数据驱动代理在样本外推区容易违背质量守恒，因此需将过程约束融入代理评估框架，并严格在留出的未来采样日期与下游未同化断面上检验预测增益，以区分真正的外推能力与同日拟合偏差的降低。</p>
+      </article>
+
+      <article id="agents">
+        <p class="note-tag">科学智能体 · 工作流与计算优化</p>
+        <h2>面向科研工作流与科学计算优化的智能体</h2>
+        <p>流域建模中大量时间消耗在年鉴数字化、大规模参数寻优与文献参数核查等高重复环节。我将这些高频步骤封装为可由智能体调用的确定性工具：例如 <a href="https://github.com/justo0807/swatcup-auto-calibrator">SWAT-CUP Auto Calibrator</a> 支持在独立工程副本中并行执行 SUFI-2 试算、开展多站点 Pareto 权衡评估并在固定计算预算下自适应收缩下一轮参数范围；<a href="https://github.com/justo0807/hydro-yearbook-digitizer">Hydro Yearbook Digitizer</a> 则在提取扫描年鉴时保留原始页码与单元格溯源，严格区分真实零值、空白与停测。</p>
+        <p>要使智能体辅助科研真正可信，评测必须拆解证据检索、数值转录与物理适用性判断三个层面。例如从文献表格中准确抄录降解半衰期，却将恒温反应器参数直接套用于季节温差显著的河床，仍属于物理误用；按整篇论文划分测试集可避免表格标注泄露。同样，在多智能体协同复核试验中，将分工复核与拥有同等原始资料及计算预算的单智能体对照，并同时统计任务正确率与对完好记录的误改率，方能剥离“工具访问权限”与“多智能体协同”各自的贡献。</p>
+      </article>
+
+      <article id="spatial-3d">
+        <p class="note-tag">空间智能 · 3D 建模与生成</p>
+        <h2>物理系统的 3D 建模生成与空间表征</h2>
+        <p>二维平面图与概化示意图往往掩盖了决定物理输运的关键三维几何约束——无论是湖泊分区之间的垂向分层与水下地形交换、跨流域调水工程的高程水头关系，还是铜钴改性多孔电催化膜的三维微纳孔道结构。仅依赖二维投影视图进行推理，模型容易捕捉表面的图像相关性，而未能理解真实的三维物理连通性。</p>
+        <p>将结构化 3D 场景建模与程序化生成同物理正演求解器结合，为检验科学智能体的空间智能提供了可控基准。通过把三维几何（地形、水深、管网拓扑或孔隙界面）与流速、温度或浓度等连续物理场耦合，可以构造反事实测试：在保持 3D 几何外观不变时改变内部连通性，或在保持拓扑不变时重排空间布局，从而检验智能体是否真正掌握三维空间中的物理输运规律与最优采样布设策略。</p>
+      </article>
+    </main>
+  </div>
+  <footer class="wrap">
+    <span>石涛 · 更新于 2026 年 12 月</span>
+    <a href="#top">回到顶部</a>
+  </footer>
+</body>
+</html>

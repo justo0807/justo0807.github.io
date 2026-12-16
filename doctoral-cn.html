@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>面向复杂地球系统的自进化科学智能体 · 石涛 | 北京师范大学</title>
+  <meta name="description" content="石涛的博士研究设想。从河网示踪试验出发，研究空间智能、有限预算下的主动试验设计与递归自我改进。">
+  <link rel="alternate" hreflang="en" href="./doctoral.html">
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48 64x64 256x256" type="image/x-icon">
+  <link rel="icon" href="./assets/avatar-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="./assets/avatar-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/avatar-180.png" sizes="180x180">
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./doctoral.css">
+  <script defer src="./doctoral.js"></script>
+  <script defer src="./script.js"></script>
+</head>
+<body id="top" class="doctoral">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="masthead">
+    <div class="wrap navline">
+      <nav aria-label="主页栏目">
+        <a href="./cn.html">概况</a>
+        <a href="./haihe-cn.html">硕士研究</a>
+        <a href="./papers-cn.html">论文与项目</a>
+        <a href="./software-cn.html">软件与专利</a>
+        <a href="./notes-cn.html">科研札记</a>
+        <a href="./doctoral-cn.html" aria-current="page">博士设想</a>
+      </nav>
+      <div class="tools">
+        <a class="language" aria-label="English" href="./doctoral.html" lang="en" hreflang="en">EN</a>
+        <button class="theme-switch" type="button" hidden></button>
+      </div>
+    </div>
+  </header>
+  <div class="wrap columns">
+    <aside class="profile" aria-label="石涛的学术信息">
+      <a class="name" href="./cn.html">石涛 <span lang="en">Tao Shi</span></a>
+      <div class="affiliation">
+        <strong>北京师范大学</strong>
+        <p>国家安全与应急管理学院</p>
+        <p>硕士研究生 · 国家安全技术方向</p>
+        <p>预计 2027 年 6 月毕业</p>
+        <p>导师 · <a href="https://nsem.bnu.edu.cn/js/2bf40260c46b472b887e347b502f94ae.htm">孟耀斌教授</a></p>
+      </div>
+      <div class="contacts">
+        <a href="mailto:tao_s@mail.bnu.edu.cn">tao_s@mail.bnu.edu.cn</a>
+        <div class="profiles">
+          <a href="https://orcid.org/0009-0003-7981-3054">ORCID</a>
+          <a href="https://www.scopus.com/authid/detail.uri?authorId=59693701400">Scopus</a>
+          <a href="https://github.com/justo0807" class="github"><img src="./assets/avatar-32.png" alt="" width="18" height="18">GitHub</a>
+        </div>
+      </div>
+    </aside>
+    <main id="main">
+      <p class="kicker">博士研究设想 · AI for Science</p>
+      <h1>面向复杂地球系统的自进化科学智能体</h1>
+      <p class="lead-question">科学智能体怎样学会设计更好的试验？</p>
+      <p class="lede">两个模型都能解释出口观测，示踪物走的支路却不同。如果只能再采一次样，应该何时、到哪儿采？换一条河流后，智能体能否从过去的失误中学会改进选点方法？</p>
+
+      <section id="background">
+        <h2>从实验台到流域模型</h2>
+        <ol class="trajectory" aria-label="研究脉络">
+          <li><span>本科 · 环境工程</span><strong>控制实验条件</strong>改变铜钴镀层厚度与配比，比较全氟辛酸去除率。</li>
+          <li><span>硕士 · 国家安全技术</span><strong>辨明观测的局限</strong>将水文记录与河段、水库和调水工程逐一对应。</li>
+          <li><span>博士设想 · 科学智能体</span><strong>设计下一次试验</strong>选择最有可能区分候选解释的一次观测。</li>
+        </ol>
+        <p>做<a href="./papers-cn.html#pfoa">电催化实验</a>时，我能主动改变实验条件。整理<a href="./haihe-cn.html#records">海河北系</a>水文年鉴时，却常受限于前人的采样时间。丰镇两站合并后，19 年间可用的 76 个月径流记录全在 6 至 9 月。即使拟合得很好，这些记录也无法直接检验枯水期基流。</p>
+      </section>
+
+      <section id="tracer">
+        <h2>只有一次补采机会</h2>
+        <p>假设注入口只与一条支路相通，但我们不知道是哪一条。第一次试验只测了出口，两种解释都符合观测。再做一次，我会在上支路的 P 点采样，时间选在脉冲预计经过的时刻。去得太晚，两种情形都可能测不到示踪物。</p>
+        <figure class="tracer">
+          <a class="enlarge" href="./assets/paths-zh.svg" aria-label="放大双路径示踪示意图">
+            <picture>
+              <source media="(max-width: 680px)" srcset="./assets/paths-zh-mobile.svg#still">
+              <img src="./assets/paths-zh.svg#still" width="880" height="354" loading="lazy" alt="假设 A 的脉冲经过上支路，P 点出现峰值。假设 B 的脉冲经过下支路，P 点没有峰值。两种情形在出口的信号重合。">
+            </picture>
+          </a>
+          <figcaption><strong>图 1　双路径示踪试验（理想算例）。</strong>两条支路均有水流，蓝线标出示踪物路径。重复试验固定输入与水力条件。两条路径的传播时间、稀释与弥散相同，途中无损失。曲线仅作示意。</figcaption>
+        </figure>
+        <p>若两条路径事先等可能，且检测没有误差，适时在 P 点采样可获得 1 比特信息。重复测量出口则为零。实际选点还要考虑到达时间的不确定性、测量噪声和采样成本。</p>
+      </section>
+
+      <section id="framework">
+        <h2>从观测到决策</h2>
+        <p>我用<a href="./software-cn.html#workbench">模型工作台</a>保存每次模拟的控制文件，用 <a href="./software-cn.html#analyzer">Analyzer</a> 核对模拟与观测。下一步，我想让智能体调用这些工具，根据新观测修正判断，再决定下一步测什么。</p>
+        <figure class="plan">
+          <div class="flow">
+            <div class="setting"><strong>物理任务环境</strong><span>河网与边界条件、输运模拟器、可查询的观测</span></div>
+            <div class="pair">
+              <div><strong>科研执行环境</strong><span>调用工具，记录输入与成本</span></div>
+              <div><strong>空间智能</strong><span>表达连通性、几何与动态场</span></div>
+            </div>
+            <div class="cycle">
+              <div class="choice"><strong>主动试验设计</strong><span>比较假设，选择采样时间与位置</span></div>
+              <div class="judge"><strong>科学评估器</strong><span>检查守恒、预算和开发集表现</span></div>
+              <div class="feedback"><strong>策略修订与 RSI</strong><span>在开发任务上验证修改，再更新策略或编辑器</span></div>
+            </div>
+            <div class="transfer"><strong>独立迁移检验</strong><span>未见河网、留出站点与其他物理系统</span></div>
+          </div>
+          <figcaption><strong>图 2　研究构想。</strong>科研执行环境（Scientific Harness）记录操作与成本。科学评估器（Scientific Evaluator）按固定标准核查方案。最终测试结果不反馈给编辑器。</figcaption>
+        </figure>
+      </section>
+
+      <section id="spatial">
+        <h2><span class="rq" aria-hidden="true">01</span>地图重画后，预测应该变吗？</h2>
+        <p>连接已知时，沿流向搜索就能判断示踪物能否到达某处。连接未知时，智能体只看到候选结构、已知边界与已有观测。真实路径由独立模拟器保留。</p>
+        <p>我想把<a href="./notes-cn.html#spatial-3d">空间几何</a>、有向河网与流速、浓度结合起来。在已知河网上，保持图形不变，切换一处影响输运的连接，预测应随之改变。只重排图上节点，保留拓扑、有效河长、水力参数和源项，对齐节点后预测应保持一致。改变真实河长则单独测试。我会用图搜索核对可达性，再与过程模型比较未观测断面的到达时间误差。</p>
+      </section>
+
+      <section id="experiment">
+        <h2><span class="rq" aria-hidden="true">02</span>怎样用好有限的采样预算？</h2>
+        <p>模拟给出假设下的预测。检验它，需要向独立环境查询观测，或调取留出的现场记录。选点时只能利用已有资料。</p>
+        <p>参考河网可观测性<sup><a aria-label="参考文献 1" href="#ref-1">[1]</a></sup>和序贯贝叶斯设计<sup><a aria-label="参考文献 2" href="#ref-2">[2]</a></sup>，我会将智能体与四种方法比较，包括随机采样、固定布点、选择预测分歧最大处和逐步最大化期望信息增益。各组采样与计算预算相同，推理、模拟和复核都计入成本。</p>
+        <p>能辨识时，比较路径恢复率。无法辨识时，分别统计无依据断言和暂不判断的比例。若<a href="./notes-cn.html#agents">保留工具，换成固定规则</a>就能取得相同效果，智能体的额外价值便有待证明。</p>
+      </section>
+
+      <section id="rsi">
+        <h2><span class="rq" aria-hidden="true">03</span>改进策略的能力也会提高吗？</h2>
+        <p>我的率定工具会根据模拟结果调整参数范围。要检验递归自我改进（RSI），还得区分选点的“策略”和修改策略的“编辑器”。策略得分提高，编辑器的能力可能没变。<sup><a aria-label="参考文献 3" href="#ref-3">[3]</a> <a aria-label="参考文献 4" href="#ref-4">[4]</a></sup></p>
+        <p>我会比较固定策略、案例检索、固定编辑器和能修订自身的编辑器。新旧编辑器分别修改同一批此前未见的初始策略，使用相同的随机种子、基础模型、可见记录和预算。我会在新河网上比较得分增量，报告配对差及其不确定性。只有新编辑器稳定带来更大增益，才支持其改进能力提高。单纯节省算力则另记为效率收益。</p>
+      </section>
+
+      <section id="transfer">
+        <h2>从合成河网到真实流域</h2>
+        <p>我会按河网类型划分开发、验证与测试集。若合成试验支持上述设想，再回放海河北系或<a href="./papers-cn.html#dianchi">滇池流域</a>的历史观测，留出站点和时段检验预测。真实源强往往未知，预测改善仍可能对应多种来源解释。</p>
+        <p>更远一步，若用温度代替浓度，在内部界面未知的材料中布设传感器，原来的选点方法还适用吗？</p>
+      </section>
+
+      <section id="reading">
+        <h2>相关文献</h2>
+        <ol class="reading-list">
+          <li id="ref-1"><a href="https://future-water.org/publication/2021-06-26-observability" lang="en">Observability-Based Sensor Placement Improves Contaminant Tracing in River Networks</a><br><span>M. Bartos &amp; B. Kerkez. <i>Water Resources Research</i> 57 (2021), e2020WR029551. DOI 10.1029/2020WR029551.</span></li>
+          <li id="ref-2"><a href="https://proceedings.mlr.press/v139/foster21a.html" lang="en">Deep Adaptive Design: Amortizing Sequential Bayesian Experimental Design</a><br><span>A. Foster, D. R. Ivanova, I. Malik &amp; T. Rainforth. ICML 2021, <i>PMLR</i> 139, 3384–3395.</span></li>
+          <li id="ref-3"><a href="https://arxiv.org/abs/2609.26457" lang="en">Recursive self-improvement of AI research agents</a><br><span>D. Srikanth, B. Zhao, D. Xu, Y. Wu &amp; Z. Jiang. arXiv:2609.26457 (2026) · 预印本</span></li>
+          <li id="ref-4"><a href="https://arxiv.org/abs/2612.06167" lang="en">Waiting for Gödel: Do Self-Improving Agents Improve at Improving?</a><br><span>A. Surina, T. Foster, L. Kirsch &amp; E. Hughes. arXiv:2612.06167 (2026) · 预印本</span></li>
+        </ol>
+      </section>
+    </main>
+  </div>
+  <footer class="wrap">
+    <span>石涛 · 更新于 2026 年 12 月</span>
+    <a href="#top">回到顶部</a>
+  </footer>
+</body>
+</html>

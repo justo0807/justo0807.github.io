@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" xml:lang="en" viewBox="0 0 880 354" width="880" height="354" role="img" aria-labelledby="title description">
+<title id="title">Two possible routes, one outlet signal</title>
+<desc id="description">Schematic. Both branches carry water. Only route A carries the pulse through P on the upper branch. The two outlet traces coincide.</desc>
+<style>
+text {font:17px Arial,"Microsoft YaHei","PingFang SC",sans-serif;fill:#253f51}
+.head {font-weight:600;font-size:19px;fill:#142f43}
+.small {font-size:15px;fill:#536977} .accent {fill:#933e34;font-weight:600}
+.water,.route,.curve,.sample,.guide {fill:none;stroke-linecap:round;stroke-linejoin:round}
+.water {stroke:#c1d0d8;stroke-width:5}
+.route {stroke:#145d76;stroke-width:5}
+.curve {stroke:#145d76;stroke-width:3}
+.sample {stroke:#9a4538;stroke-width:3}
+.guide {stroke:#a3b5c0;stroke-width:1.1}
+.pulse,.cursor {opacity:0}
+@media screen and (prefers-color-scheme:dark) {
+ .paper {fill:#1b2429}
+ text,.head {fill:#e4edf1} .small {fill:#b8cbd4} .accent {fill:#ffbcaa}
+ .water,.divider {stroke:#526873} .guide {stroke:#78939f}
+ .route,.curve {stroke:#95d3eb} .sample,.station {stroke:#ffae96}
+ .mark {fill:#95d3eb} .station {fill:#1b2429}
+ .pulse {fill:#152e3a;stroke:#ffffff} .cursor {stroke:#e4edf1}
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+ svg:not(:target) .pulse {animation:pass 4.8s linear 1}
+ svg:not(:target) .cursor {animation:scan 4.8s linear 1}
+}
+@keyframes pass {
+ 0% {offset-distance:0%;opacity:0} 3% {opacity:1}
+ 40% {offset-distance:50%} 80% {offset-distance:100%;opacity:1}
+ 83%,100% {offset-distance:100%;opacity:0}
+}
+@keyframes scan {
+ 0% {transform:translateX(0);opacity:0} 3%,94% {opacity:.85}
+ 100% {transform:translateX(290px);opacity:0}
+}
+</style>
+<rect class="paper" width="100%" height="100%" fill="#fff"/>
+
+<path class="divider" d="M440 12V340" stroke="#c8d5db"/>
+<g transform="translate(0 0)">
+<text x="18" y="29" class="head" text-anchor="start">A</text>
+<path d="M45 14v16" stroke="#9db5c2" stroke-width="1.5"/>
+<text x="59" y="29" class="head" text-anchor="start">Pulse in the upper branch</text>
+<path class="water" d="M36 116H92 C140 116 144 166 220 166 S300 116 348 116 H404"/>
+<path class="route" d="M36 116H92 C140 116 144 66 220 66 S300 116 348 116 H404"/>
+<path class="mark" fill="#145d76" d="M65 109l13 7-13 7z M365 109l13 7-13 7z"/>
+<circle class="mark" cx="36" cy="116" r="5.8" fill="#17374d"/>
+<rect class="mark" x="398" y="110" width="12" height="12" fill="#17374d"/>
+<circle class="station" cx="220" cy="66" r="8.6" fill="#fff" stroke="#993f32" stroke-width="2.8"/>
+<text x="220" y="98" class="accent" text-anchor="middle">P</text>
+<text x="36" y="144" class="small" text-anchor="middle">Input</text>
+<text x="399" y="144" class="small" text-anchor="middle">Outlet</text>
+<circle class="pulse" r="6.2" fill="#145d76" stroke="white" stroke-width="1.9" style="offset-path:path('M36 116H92 C140 116 144 66 220 66 S300 116 348 116 H404')"/>
+<path class="divider" d="M18 189H422" stroke="#d7e1e5"/>
+<text x="20" y="230" class="accent" text-anchor="start">At P</text>
+<text x="20" y="290" class="" text-anchor="start">Outlet</text>
+<path class="guide" d="M113 205V248H405M113 266V308H405"/>
+<path class="sample" d="M114 246H207Q218 246 224 226T236 226Q242 246 253 246H404"/>
+<path class="curve" d="M114 306H323Q334 306 340 296T352 296Q358 306 369 306H404"/>
+<path class="cursor" d="M114 201V312" stroke="#496777" stroke-dasharray="4 4" stroke-width="1.5"/>
+<text x="20" y="337" class="small" text-anchor="start">Relative concentration · schematic</text>
+<text x="405" y="337" class="small" text-anchor="end">Time →</text>
+</g>
+<g transform="translate(440 0)">
+<text x="18" y="29" class="head" text-anchor="start">B</text>
+<path d="M45 14v16" stroke="#9db5c2" stroke-width="1.5"/>
+<text x="59" y="29" class="head" text-anchor="start">Pulse in the lower branch</text>
+<path class="water" d="M36 116H92 C140 116 144 66 220 66 S300 116 348 116 H404"/>
+<path class="route" d="M36 116H92 C140 116 144 166 220 166 S300 116 348 116 H404"/>
+<path class="mark" fill="#145d76" d="M65 109l13 7-13 7z M365 109l13 7-13 7z"/>
+<circle class="mark" cx="36" cy="116" r="5.8" fill="#17374d"/>
+<rect class="mark" x="398" y="110" width="12" height="12" fill="#17374d"/>
+<circle class="station" cx="220" cy="66" r="8.6" fill="#fff" stroke="#993f32" stroke-width="2.8"/>
+<text x="220" y="98" class="accent" text-anchor="middle">P</text>
+<text x="36" y="144" class="small" text-anchor="middle">Input</text>
+<text x="399" y="144" class="small" text-anchor="middle">Outlet</text>
+<circle class="pulse" r="6.2" fill="#145d76" stroke="white" stroke-width="1.9" style="offset-path:path('M36 116H92 C140 116 144 166 220 166 S300 116 348 116 H404')"/>
+<path class="divider" d="M18 189H422" stroke="#d7e1e5"/>
+<text x="20" y="230" class="accent" text-anchor="start">At P</text>
+<text x="20" y="290" class="" text-anchor="start">Outlet</text>
+<path class="guide" d="M113 205V248H405M113 266V308H405"/>
+<path class="sample" d="M114 246H404"/>
+<path class="curve" d="M114 306H323Q334 306 340 296T352 296Q358 306 369 306H404"/>
+<path class="cursor" d="M114 201V312" stroke="#496777" stroke-dasharray="4 4" stroke-width="1.5"/>
+<text x="20" y="337" class="small" text-anchor="start">Relative concentration · schematic</text>
+<text x="405" y="337" class="small" text-anchor="end">Time →</text>
+</g>
+</svg>

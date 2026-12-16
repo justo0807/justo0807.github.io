@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Research notes · Tao Shi | Beijing Normal University</title>
+  <meta name="description" content="Research notes · Tao Shi, Beijing Normal University. Uncertainty quantification, equifinality, physical process consistency, data assimilation, scientific agents and 3D spatial modeling.">
+  <link rel="alternate" hreflang="zh-CN" href="./notes-cn.html">
+  <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48 64x64 256x256" type="image/x-icon">
+  <link rel="icon" href="./assets/avatar-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="./assets/avatar-16.png" sizes="16x16" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/avatar-180.png" sizes="180x180">
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./script.js"></script>
+</head>
+<body id="top" class="notes">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap navline">
+      <nav aria-label="Main navigation">
+        <a href="./index.html">About</a>
+        <a href="./haihe.html">Thesis</a>
+        <a href="./papers.html">Papers</a>
+        <a href="./software.html">Software</a>
+        <a href="./notes.html" aria-current="page">Notes</a>
+        <a href="./doctoral.html">PhD plans</a>
+      </nav>
+      <div class="tools">
+        <a class="language" aria-label="中文" href="./notes-cn.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+        <button class="theme-switch" type="button" hidden></button>
+      </div>
+    </div>
+  </header>
+  <div class="wrap columns">
+    <aside class="profile" aria-label="Tao Shi">
+      <a class="name" href="./index.html">Tao Shi <span lang="zh-CN">石涛</span></a>
+      <div class="affiliation">
+        <strong>Beijing Normal University</strong>
+        <p>School of National Safety and Emergency Management</p>
+        <p>Master’s student · National Security Technology</p>
+        <p>Expected graduation · June 2027</p>
+        <p>Advisor · <a href="https://nsem.bnu.edu.cn/js/2bf40260c46b472b887e347b502f94ae.htm">Prof. Yaobin Meng</a></p>
+      </div>
+      <div class="contacts">
+        <a href="mailto:tao_s@mail.bnu.edu.cn">tao_s@mail.bnu.edu.cn</a>
+        <div class="profiles">
+          <a href="https://orcid.org/0009-0003-7981-3054">ORCID</a>
+          <a href="https://www.scopus.com/authid/detail.uri?authorId=59693701400">Scopus</a>
+          <a href="https://github.com/justo0807" class="github"><img src="./assets/avatar-32.png" alt="" width="18" height="18">GitHub</a>
+        </div>
+      </div>
+    </aside>
+    <main id="main">
+      <h1>Research notes</h1>
+      <p class="lede">Methodological notes on uncertainty quantification, physical process consistency, data assimilation, scientific agents and 3D spatial modeling. Empirical findings from basin studies are distinguished from numerical examples and ongoing experimental designs.</p>
+
+      <nav class="note-toc" aria-label="Note index">
+        <a href="#equifinality">01 · Equifinality &amp; UQ</a>
+        <a href="#storage">02 · Sampling uncertainty</a>
+        <a href="#balance">03 · Physical consistency</a>
+        <a href="#wind">04 · Wind-erosion module</a>
+        <a href="#assimilation">05 · Assimilation &amp; surrogates</a>
+        <a href="#agents">06 · Scientific agents</a>
+        <a href="#spatial-3d">07 · 3D spatial modeling</a>
+      </nav>
+
+      <article id="equifinality">
+        <p class="note-tag">Uncertainty quantification · Multi-objective calibration</p>
+        <h2>Equifinality and multi-constraint uncertainty quantification</h2>
+        <p>Calibrating a watershed model solely against outlet discharge readily induces equifinality: distinct parameter sets can reproduce nearly identical outlet hydrographs while partitioning water very differently across evapotranspiration, groundwater recharge, reservoir storage and human withdrawals. When a river appears short of water, lowering evapotranspiration may improve the outlet fit even if the underlying discrepancy stems from a double-counted intake or an unrepresented return flow.</p>
+        <p>To narrow the behavioral parameter space and distinguish structural errors from parameter uncertainty, calibration should be framed as a multi-objective constraint problem. In the northern Hai River basin, I reconcile intake and return-flow schedules first, evaluate tributary subbasins independently, and then score candidate SUFI-2 parameter ensembles (and their 95PPU uncertainty bands) jointly against multi-site discharge, sediment load and reservoir storage. Scale-matched satellite products—PML and MOD16 for evapotranspiration, SMAP for soil moisture and GRACE for regional water storage anomalies—provide independent diagnostic checks on internal water fluxes, noting any meteorological forcings shared between a remote-sensing product and the hydrological model.</p>
+      </article>
+
+      <article id="storage">
+        <p class="note-tag">Observation representativeness · Worked example</p>
+        <h2>Sampling bias and temporal representativeness in calibration</h2>
+        <p>In compiling the northern Hai River yearbooks, 12 of 17 reservoirs matched the model network, each spanning 228 months. Yet a monthly summary table treats a month with three sparse readings identically to one with daily observations. Similarly, at the composite Fengzhen section, all 76 available monthly discharge records over 19 years fall in the flood season (June–September), with sediment overlapping in 69 months. Even a tight fit over those 76 months leaves winter baseflow and dry-season transport largely unconstrained.</p>
+        <p>A synthetic 30-day example illustrates how sampling timing alone can invert an apparent bias. Suppose simulated storage starts at 100 million m³ and rises by 1 million m³ day⁻¹, while field readings sit consistently 2 million m³ below the same-day simulation. Shifting three sampling dates from the start of the month to the end reverses the sign of the full-month discrepancy:</p>
+        <table>
+          <thead><tr><th scope="col">Days sampled</th><th scope="col" class="n">Sample mean</th><th scope="col" class="n">Full month − sample</th><th scope="col" class="n">Date-matched bias</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2, 5, 8</th><td class="n">102</td><td class="n">+12.5</td><td class="n">+2</td></tr>
+            <tr><th scope="row">24, 27, 30</th><td class="n">124</td><td class="n">−9.5</td><td class="n">+2</td></tr>
+          </tbody>
+        </table>
+        <p class="sub">Values in million m³. Full-month simulated mean is 114.5; date-matched bias compares simulated and observed values on identical sampling dates.</p>
+        <p>Accordingly, model calibration must extract simulated values strictly on recorded observation dates rather than comparing against full-month averages, whereas water-balance closures require boundary-state storage differences between the start and end of an interval. Across iterative SUFI-2 rounds, keeping the evaluation window fixed per variable ensures that changes in objective scores reflect parameter updates rather than shifting data subsets.</p>
+      </article>
+
+      <article id="balance">
+        <p class="note-tag">Physical processes · Numerical verification</p>
+        <h2>Enforcing physical process consistency and mass conservation</h2>
+        <p>In coupled hydrological–chemical models such as SWAT-KM, numerical artifacts can easily masquerade as physical transport. Cross-basin water transfers exemplify this: at Sanjiadian, gauges upstream and downstream of the intake require distinct routing outputs, and even a one-day timing mismatch between withdrawal and receipt alters daily mass balances. For chemical transport, two transfers moving equal water volumes can deliver markedly different contaminant loads depending on source-water concentration at the exact date of diversion.</p>
+        <p>Before interpreting multi-year basin budgets, I verify daily mass conservation at the single-reach, single-chemical level: end-of-day mass must equal opening stock plus integrated inflows, outflows and transformation fluxes. Settling removes mass from the water column and must appear identically in the benthic sediment bed. Because Fortran routines execute routing, state updates and file output at different stages within a time step, I trace the earliest daily discrepancy across stages and permute chemical array indices in multi-substance runs—any discrepancy that shifts with array position immediately exposes an identifier or I/O indexing bug rather than a physical process.</p>
+      </article>
+
+      <article id="wind">
+        <p class="note-tag">Exposed riverbeds · Module design</p>
+        <h2>Wind-erosion module for intermittent channels and cross-media transport</h2>
+        <p>In semi-arid, heavily regulated basins such as the northern Hai River, reaches frequently experience low flow or complete drying, leaving contaminant-bearing sediments exposed to aeolian erosion. Representing this pathway in SWAT-KM requires more than a zero-discharge flag: dynamic hydraulic geometry and stage–area relationships are needed to track exposed bed area, exposure duration and surface moisture thresholds, alongside particle-size–dependent sorption that governs how much chemical mass resides in erodible fine fractions.</p>
+        <p>In the proposed module design, wind-driven entrainment transfers particulate-bound mass from exposed bed patches to adjacent land or reach units, with redeposition tracked explicitly across subsequent rewetting events. Before parameterizing the module against field erosion and deposition measurements, a closed-domain numerical test will cycle a dry reach through aeolian loss and re-flooding to verify that deposited mass is conserved strictly once across the air–land–water–sediment interfaces.</p>
+      </article>
+
+      <article id="assimilation">
+        <p class="note-tag">Data assimilation · Physics-constrained surrogates</p>
+        <h2>Data assimilation and physics-constrained surrogate modeling</h2>
+        <p>Combining process models with observations requires explicit attention to observation operators and physical conservation. A filtered grab sample collected in a lake bay and a daily volume-averaged concentration across a modeled lake zone differ in spatial support, phase partitioning and temporal representativeness. Under incremental variational assimilation (patent <a href="https://patents.google.com/patent/CN121393621B/en">CN 121393621 B</a>), updating water-column concentrations at fixed volume alters the dissolved chemical stock; logging that adjustment explicitly as an analysis increment prevents state updates from being misattributed to unmodeled upstream emissions.</p>
+        <p>Alongside process-based assimilation, I have tested XGBoost and LSTM surrogates with SHAP attribution to accelerate sensitivity screening and explore nonlinear input–output relationships. Because surrogates can violate mass balance or extrapolate poorly outside observed regimes, coupling them with physical constraints—and evaluating both assimilation updates and surrogate forecasts strictly on withheld future sampling dates and downstream stations—is essential to separate genuine predictive skill from in-sample overfitting.</p>
+      </article>
+
+      <article id="agents">
+        <p class="note-tag">Scientific agents · Computational optimization</p>
+        <h2>Tool-using scientific agents for workflows and computational optimization</h2>
+        <p>Substantial effort in watershed modeling goes into repetitive, error-prone engineering: digitizing scanned hydrological yearbooks, managing parallel calibration runs and auditing literature parameters. I organize these tasks into deterministic, provenance-preserving tools—such as <a href="https://github.com/justo0807/swatcup-auto-calibrator">SWAT-CUP Auto Calibrator</a> for parallel SUFI-2 execution, multi-site Pareto screening and adaptive parameter-range contraction under fixed compute budgets, and <a href="https://github.com/justo0807/hydro-yearbook-digitizer">Hydro Yearbook Digitizer</a> for retaining source page/cell provenance and distinguishing true zeros from missing or suspended records.</p>
+        <p>To make agent-assisted science auditable, evaluation should separate retrieval, transcription and physical applicability. For literature evidence extraction, an agent may transcribe a degradation half-life accurately from a table yet misapply a constant-temperature reactor measurement to a seasonally varying riverbed; holding out entire papers prevents benchmark leakage. Similarly, in multi-agent verification experiments, comparing a dual-agent workflow against a single agent given identical raw-source access and compute budgets—while tracking both task completion and false edits to intact records—isolates the true value of agent coordination and tool use.</p>
+      </article>
+
+      <article id="spatial-3d">
+        <p class="note-tag">Spatial intelligence · 3D modeling</p>
+        <h2>3D scene modeling and spatial representations for physical systems</h2>
+        <p>Static 2D maps and schematic diagrams often obscure the three-dimensional geometry governing physical transport—whether vertical stratification and bathymetric exchange across zoned lake basins, elevation-driven hydraulic head across diversion structures, or the 3D porous microstructure of sputter-coated electrocatalytic membranes. When reasoning over flat 2D projections alone, models can exploit superficial visual correlations rather than underlying physical connectivity.</p>
+        <p>Integrating structured 3D modeling and procedural scene generation with physical forward solvers offers a principled path toward spatial intelligence. By coupling 3D geometric representations (topography, bathymetry, channel networks or porous interfaces) with continuum fields such as velocity, temperature or concentration, counterfactual benchmarks can independently perturb connectivity at fixed geometry or vary spatial layout at fixed topology—testing whether a scientific agent truly infers physical transport and optimal sensor or sampling placement in 3D space.</p>
+      </article>
+    </main>
+  </div>
+  <footer class="wrap">
+    <span>Tao Shi · Updated December 2026</span>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>
