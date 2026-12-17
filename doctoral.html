@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Self-Evolving Scientific Agents for Complex Earth Systems · Tao Shi | Beijing Normal University</title>
-  <meta name="description" content="Tao Shi’s proposed research on spatial intelligence, active experimental design and recursive self-improvement in Earth systems, starting with river tracer experiments.">
+  <title>Self-Evolving Scientific Intelligence for the Physical World · Tao Shi | Beijing Normal University</title>
+  <meta name="description" content="Tao Shi’s doctoral research proposal on how scientific agents can test world models against independent observations and improve experimental design, starting with rivers.">
   <link rel="alternate" hreflang="zh-CN" href="./doctoral-cn.html">
   <link rel="icon" href="./favicon.ico" sizes="16x16 32x32 48x48 64x64 256x256" type="image/x-icon">
   <link rel="icon" href="./assets/avatar-32.png" sizes="32x32" type="image/png">
@@ -13,6 +13,26 @@
   <script src="./theme.js"></script>
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./doctoral.css">
+  <style>
+    .topic {margin:-.26rem 0 1.26rem;color:var(--muted);font:500 1rem/1.52 var(--sans);text-wrap:balance}
+    .flow .evaluate {grid-row:3}
+    .flow .feedback {grid-row:1 / 4}
+    .flow .feedback span::before {top:16%;bottom:16%;border-style:dashed;border-left:none}
+    .flow .feedback::before {top:calc(16% - .26rem)}
+    .flow .feedback::after {top:calc(84% - .38rem)}
+    .flow .transfer,.flow .transfer::before {border-style:solid}
+    .flow .transfer::before {border-width:0 0 0 1.5px}
+    .evidence {grid-template-columns:auto 1fr;gap:0;margin:1rem 0 1.2rem}
+    .evidence dt,.evidence dd {padding:.68rem 0;border-bottom:1px solid var(--line);line-height:1.64}
+    .evidence dt {padding-right:1.1rem;margin:0;font-weight:600;color:var(--river)}
+    .evidence dd {margin:0}
+    .evidence dd strong {margin-right:.55em}
+    @media (max-width:420px) {
+      .flow {--left:52%;--arm:1.46rem}
+      .flow strong {overflow-wrap:anywhere}
+      .evidence dt {padding-right:.68rem}
+    }
+  </style>
   <script defer src="./doctoral.js"></script>
   <script defer src="./script.js"></script>
 </head>
@@ -55,9 +75,11 @@
     </aside>
     <main id="main">
       <p class="kicker">Proposed doctoral research · AI for Science</p>
-      <h1>Self-Evolving Scientific Agents for Complex Earth Systems</h1>
+      <h1>Self-Evolving Scientific Intelligence for the Physical World</h1>
+      <p class="topic">Self-Evolving Scientific Agents for Complex Earth Systems</p>
       <p class="lead-question">How can a scientific agent learn to design better experiments?</p>
-      <p class="lede">Two models reproduce the same outlet signal but send a tracer down different branches. With one sample left, where and when should an agent take it? Could mistakes on one river teach it to devise a better sampling strategy on the next?</p>
+      <p class="lede">Two models predict the same concentration at a river outlet but disagree about which branch carried the pollutant. If I can take just one sample tomorrow, I want the agent to tell me three things before I leave. Where should I go, when should I sample, and what result would change its mind?</p>
+      <p>My interest in physical world intelligence starts with rivers. How can an agent revise its model of a physical process in light of new evidence? Can that experience help it design a better experiment on another river?</p>
 
       <section id="background">
         <h2>From the laboratory to the watershed</h2>
@@ -66,12 +88,13 @@
           <li><span>Master’s · National Security Technology</span><strong>Assess the evidence</strong>I match hydrological records to river reaches, reservoirs and water transfers.</li>
           <li><span>Proposed PhD · Scientific Agents</span><strong>Design the next test</strong>Which measurement would best distinguish competing explanations?</li>
         </ol>
-        <p>In my <a href="./papers.html#pfoa">electrocatalysis experiments</a>, I could vary one condition at a time. In the <a href="./haihe.html#records">northern Hai River basin</a>, what I can test often depends on when others sampled. I combined records from two gauges at Fengzhen. Across 19 years, all 76 usable months of discharge data fell between June and September. A close fit in those months tells me little about dry-season baseflow.</p>
+        <p>In my <a href="./papers.html#pfoa">electrocatalysis experiments</a>, I could change the coating composition and repeat a measurement. Working through the <a href="./haihe.html#records">northern Hai River basin</a> yearbooks, I found that all 76 usable months of discharge data from two gauges combined at Fengzhen fell between June and September over a 19-year period. Even a close fit in those months leaves dry-season baseflow untested.</p>
+        <p>Aurora shows how one model can adapt to several Earth system forecasting tasks<sup><a aria-label="Reference 1" href="#ref-1">[1]</a></sup>. Coscientist has designed and run chemical experiments in the laboratory<sup><a aria-label="Reference 2" href="#ref-2">[2]</a></sup>. In a watershed, I cannot rerun a flood. I can choose where to place sensors before the next one.</p>
       </section>
 
       <section id="tracer">
         <h2>One more sample</h2>
-        <p>Imagine a repeatable tracer experiment. The injection line feeds just one branch, but we don’t know which. On the first run we monitor only the outlet. Both routes explain the signal. On the next run, I would sample the upper branch at P when I expect the pulse to pass. Arrive too late, and either route could yield a blank sample.</p>
+        <p>Consider an idealized experiment that I can repeat. The injection line feeds just one branch. On the first run I measure only the outlet, where the two routes produce identical curves. On the next run, I would wait for the tracer pulse at P on the upper branch. If I miss the pulse, either route could give a negative result.</p>
         <figure class="tracer">
           <a class="enlarge" href="./assets/paths-en.svg" aria-label="Enlarge the two-route tracer diagram">
             <picture>
@@ -81,62 +104,69 @@
           </a>
           <figcaption><strong>Fig. 1 · Idealized tracer experiment.</strong> Both branches carry water. The blue line follows the tracer. The input and flow conditions stay the same across runs. The routes have identical travel times, dilution and dispersion, with no tracer loss. The curves are schematic.</figcaption>
         </figure>
-        <p>With equally likely routes and perfect detection during the pulse, sampling at P resolves one bit of uncertainty. Repeating the outlet measurement resolves none. In practice, costs, uncertain arrival times and measurement noise can change the choice.</p>
+        <p>With equally likely routes and perfect detection, a well-timed sample at P gives one bit of information. Another outlet measurement gives none. But if my model overestimates flow velocity, I might sample too early. A negative result could simply mean the pulse had yet to arrive. I would check the timing against independent velocity measurements before ruling out the upper branch.</p>
       </section>
 
       <section id="framework">
-        <h2>From observations to decisions</h2>
-        <p>I use <a href="./software.html#workbench">SWAT-KM Workbench</a> to archive control files for each run and <a href="./software.html#analyzer">Analyzer</a> to check predictions against observations. I want an agent to use these tools to revise its assessment after each observation and choose what to measure next.</p>
+        <h2>How should one sample change the next decision?</h2>
+        <p>I use <a href="./software.html#workbench">SWAT-KM Workbench</a> to archive simulation control files and <a href="./software.html#analyzer">Analyzer</a> to compare predictions with measurements. I plan to connect them through a scientific harness that records what the agent predicted, which measurement it chose and what it revised afterwards.</p>
         <figure class="plan">
           <div class="flow">
-            <div class="setting"><strong>Physical environment</strong><span>River network, boundary conditions, simulator and available observations</span></div>
+            <div class="setting"><strong>Physical world</strong><span>River flow, reservoir operations and contaminant transport</span></div>
             <div class="pair">
-              <div><strong>Scientific Harness</strong><span>Run tools and record inputs and costs</span></div>
-              <div><strong>Spatial Intelligence</strong><span>Represent connectivity, geometry and physical fields</span></div>
+              <div><strong>Independent observations</strong><span>Gauge records and authorized field samples</span></div>
+              <div><strong>Physical simulator</strong><span>Approximate predictions under assumed conditions</span></div>
             </div>
             <div class="cycle">
-              <div class="choice"><strong>Active Experimental Design</strong><span>Choose when and where to sample</span></div>
-              <div class="judge"><strong>Scientific Evaluator</strong><span>Check mass balance, cost and validation performance</span></div>
-              <div class="feedback"><strong>Policy revision and RSI</strong><span>Test changes on development tasks before updating the policy or its editor</span></div>
+              <div class="choice"><strong>Spatial intelligence and world models</strong><span>Revise estimates of routes and arrival times using observations</span></div>
+              <div class="judge"><strong>Active experimental design</strong><span>Use the scientific harness to choose a site and time within budget</span></div>
+              <div class="judge evaluate"><strong>Scientific evaluator</strong><span>Check mass balance, cost and error on independent data</span></div>
+              <div class="feedback"><strong>Learning and evolution · RSI</strong><span>Test revisions on development tasks before updating the policy or its editor</span></div>
             </div>
-            <div class="transfer"><strong>Independent transfer test</strong><span>Unseen networks, held-out sites and other physical systems</span></div>
+            <div class="transfer"><strong>Transfer across systems</strong><span>Can the same method select informative observations in another basin?</span></div>
           </div>
-          <figcaption><strong>Fig. 2 · Proposed framework.</strong> The harness records experiments. The evaluator uses fixed criteria. Only development results inform revisions. The editor never sees final test outcomes.</figcaption>
+          <figcaption><strong>Fig. 2 · Proposed framework.</strong> Solid lines trace information and actions. The dashed loop admits only validated revisions. The editor never sees final test results.</figcaption>
         </figure>
       </section>
 
       <section id="spatial">
-        <h2><span class="rq" aria-hidden="true">01</span>What should change when a map is redrawn?</h2>
-        <p>Given a network, an agent can trace downstream paths. Inferring an unknown connection is harder. The agent sees candidate networks, boundary conditions and observations to date. An independent simulator holds the true route.</p>
-        <p>I plan to combine <a href="./notes.html#spatial-3d">spatial geometry</a> with a directed graph, velocities and concentrations. For a known network, predictions should change when I reroute flow without redrawing the map. They should agree at matched nodes when only the drawing changes and topology, physical lengths, hydraulics and sources stay fixed. I would test changes in actual channel length separately. I will check reachability against graph search and compare arrival-time errors at unobserved sites with those of a process model.</p>
+        <h2><span class="rq" aria-hidden="true">01</span>What changes when a gate opens but the map stays the same?</h2>
+        <p>PhysBench evaluates scene understanding and physical dynamics separately<sup><a aria-label="Reference 3" href="#ref-3">[3]</a></sup>. I would test <a href="./notes.html#spatial-3d">spatial representations</a> with two contrasting changes. Opening a gate that redirects flow should change the predicted route even if the drawing stays the same. Redrawing the network while preserving connectivity, channel lengths, hydraulics, boundaries and sources should leave predictions unchanged at matched nodes.</p>
+        <p>I will start with graph search for reachability, then add velocity and concentration to a world model. For gate operations withheld during training, I will compare its arrival-time errors with those of a process model and check how often each misses the sampling window. When a connection is unknown, the agent sees only candidate networks, known boundary conditions and observations to date.</p>
       </section>
 
       <section id="experiment">
-        <h2><span class="rq" aria-hidden="true">02</span>Which observation is worth its cost?</h2>
-        <p>A simulation predicts what would happen under one hypothesis. Testing it requires an observation from the independent environment or a withheld field record. Only past evidence is available when choosing the next sample.</p>
-        <p>Drawing on river network observability<sup><a aria-label="Reference 1" href="#ref-1">[1]</a></sup> and sequential Bayesian design<sup><a aria-label="Reference 2" href="#ref-2">[2]</a></sup>, I will compare the agent with random sampling, fixed sites, maximum prediction disagreement and greedy expected information gain. Each method gets the same sampling and computing budgets, including reasoning, simulation and verification.</p>
-        <p>Where the observations can distinguish routes, I will measure how often each method identifies the right one. Where they cannot, I will count unsupported claims and abstentions separately. If <a href="./notes.html#agents">a fixed rule using the same tools</a> does equally well, I have little evidence that the agent adds value.</p>
+        <h2><span class="rq" aria-hidden="true">02</span>Which observations are worth paying for?</h2>
+        <p>I will compare the agent with random sampling, fixed sites, maximum prediction disagreement and greedy expected information gain, drawing on sequential Bayesian design<sup><a aria-label="Reference 4" href="#ref-4">[4]</a></sup>. Each method gets the same information and budgets. I will count reasoning, simulations and failed attempts toward costs.</p>
+        <p>Where the routes are distinguishable, I will measure how often each method identifies the right one. Where no permitted measurement can distinguish them, I will count unsupported claims and abstentions separately. If <a href="./notes.html#agents">a fixed rule using the same tools</a> does equally well, I would favor the simpler method.</p>
       </section>
 
       <section id="rsi">
         <h2><span class="rq" aria-hidden="true">03</span>Can an agent get better at revising a policy?</h2>
-        <p>My calibration tools use simulation results to narrow parameter ranges. To test recursive self-improvement (RSI), I need to distinguish two programs. The <em>policy</em> chooses where and when to sample. The <em>editor</em> revises that policy. The policy can improve while the editor’s ability stays the same.<sup><a aria-label="Reference 3" href="#ref-3">[3]</a> <a aria-label="Reference 4" href="#ref-4">[4]</a></sup></p>
-        <p>I will compare a fixed policy, case retrieval, a fixed editor and an editor that can revise itself. The original and revised editors will each receive copies of the same previously unseen policies, with matched random seeds, base models, histories and budgets. I will estimate the paired difference in gains on new networks and its uncertainty. Consistently larger gains would support improved editing ability on these tasks. Lower costs alone would count as an efficiency gain.</p>
+        <p>My calibration tools adjust parameter ranges. To test recursive self-improvement (RSI), I need to distinguish the <em>policy</em> that selects a sample from the <em>editor</em> that revises it. A policy can improve even if the editor’s ability stays the same<sup><a aria-label="Reference 5" href="#ref-5">[5]</a></sup>.</p>
+        <p>I will compare a fixed policy, case retrieval, a fixed editor and an editor that can revise itself. The original and revised editors will receive copies of the same unfamiliar policies, with matched base models, histories, random seeds and budgets. On new networks, I will report the paired difference in score gains and its uncertainty. Consistently larger gains would support improved editing ability. I will report computational savings separately.</p>
       </section>
 
       <section id="transfer">
-        <h2>From synthetic networks to field records</h2>
-        <p>I will separate development, validation and test networks by topology family. If synthetic tests support the approach, I plan to replay observations from the northern Hai River basin or <a href="./papers.html#dianchi">Dianchi Lake</a>, reserving sites and periods for evaluation. Several source histories may still explain the data even when predictions improve.</p>
-        <p>Longer term, could the same strategy help place temperature sensors in a material whose internal thermal interface is unknown?</p>
+        <h2>What can each kind of feedback establish?</h2>
+        <p>I will separate development, validation and test networks by topology family. Under matched budgets, I will compare simulation alone with simulation plus independent observations. I will measure route recovery, prediction error on held-out data and how well confidence matches accuracy.</p>
+        <dl class="evidence">
+          <dt>F0</dt><dd><strong>Internal checks</strong>Mass balance and numerical errors test consistency. Running another simulation adds no field evidence.</dd>
+          <dt>F1</dt><dd><strong>Hidden synthetic environment</strong>A separate simulator returns noisy readings only at requested sites and times. I will vary velocities, boundaries or connections to test sensitivity to model error.</dd>
+          <dt>F2</dt><dd><strong>Historical observations</strong>I will replay time-ordered records from the northern Hai River basin or <a href="./papers.html#dianchi">Dianchi Lake</a>, reserving separate sites and periods for final evaluation. Even accurate predictions may leave several sources plausible.</dd>
+          <dt>F3</dt><dd><strong>New observations</strong>If field conditions and permissions allow, I would test the recommended sampling windows with new measurements.</dd>
+        </dl>
+        <p>If the gains disappear outside the original simulator, I would limit my claim to adaptation to that simulator. Further ahead, could the same method place temperature sensors in a material with an unknown internal interface?</p>
       </section>
 
       <section id="reading">
         <h2>Selected references</h2>
         <ol class="reading-list">
-          <li id="ref-1"><a href="https://future-water.org/publication/2021-06-26-observability" lang="en">Observability-Based Sensor Placement Improves Contaminant Tracing in River Networks</a><br><span>M. Bartos &amp; B. Kerkez. <i>Water Resources Research</i> 57 (2021), e2020WR029551. DOI 10.1029/2020WR029551.</span></li>
-          <li id="ref-2"><a href="https://proceedings.mlr.press/v139/foster21a.html" lang="en">Deep Adaptive Design: Amortizing Sequential Bayesian Experimental Design</a><br><span>A. Foster, D. R. Ivanova, I. Malik &amp; T. Rainforth. ICML 2021, <i>PMLR</i> 139, 3384–3395.</span></li>
-          <li id="ref-3"><a href="https://arxiv.org/abs/2609.26457" lang="en">Recursive self-improvement of AI research agents</a><br><span>D. Srikanth, B. Zhao, D. Xu, Y. Wu &amp; Z. Jiang. arXiv:2609.26457 (2026) · Preprint</span></li>
-          <li id="ref-4"><a href="https://arxiv.org/abs/2612.06167" lang="en">Waiting for Gödel: Do Self-Improving Agents Improve at Improving?</a><br><span>A. Surina, T. Foster, L. Kirsch &amp; E. Hughes. arXiv:2612.06167 (2026) · Preprint</span></li>
+          <li id="ref-1"><a lang="en" href="https://doi.org/10.1038/s41586-025-09005-y">A foundation model for the Earth system</a><br><span>C. Bodnar et al. <i>Nature</i> 641, 1180–1187 (2025). DOI 10.1038/s41586-025-09005-y.</span></li>
+          <li id="ref-2"><a lang="en" href="https://doi.org/10.1038/s41586-023-06792-0">Autonomous chemical research with large language models</a><br><span>D. A. Boiko, R. MacKnight, B. Kline &amp; G. Gomes. <i>Nature</i> 624, 570–578 (2023). DOI 10.1038/s41586-023-06792-0.</span></li>
+          <li id="ref-3"><a lang="en" href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/f38cb4cf9a5eaa92b3cfa481832719c6-Abstract-Conference.html">PhysBench: Benchmarking and Enhancing Vision-Language Models for Physical World Understanding</a><br><span>W. Chow et al. <i>ICLR 2025</i>.</span></li>
+          <li id="ref-4"><a lang="en" href="https://proceedings.mlr.press/v139/foster21a.html">Deep Adaptive Design: Amortizing Sequential Bayesian Experimental Design</a><br><span>A. Foster, D. R. Ivanova, I. Malik &amp; T. Rainforth. ICML 2021, <i>PMLR</i> 139, 3384–3395.</span></li>
+          <li id="ref-5"><a lang="en" href="https://arxiv.org/abs/2612.06167">Waiting for Gödel: Do Self-Improving Agents Improve at Improving?</a><br><span>A. Surina, T. Foster, L. Kirsch &amp; E. Hughes. arXiv:2612.06167 (2026) · Preprint</span></li>
         </ol>
       </section>
     </main>
